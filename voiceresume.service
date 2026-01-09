@@ -1,0 +1,53 @@
+[Unit]
+Description=Voice Resume Backend - AI CV Generator
+Documentation=https://github.com/your-repo/voice_to_resume
+After=network.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+User=voiceresume
+Group=voiceresume
+WorkingDirectory=/home/voiceresume/app
+Environment="PATH=/home/voiceresume/app/venv/bin:/usr/local/bin:/usr/bin:/bin"
+Environment="PYTHONUNBUFFERED=1"
+EnvironmentFile=/home/voiceresume/app/.env
+
+# Gunicorn command
+ExecStart=/home/voiceresume/app/venv/bin/gunicorn \
+    --config gunicorn.conf.py \
+    --bind 127.0.0.1:5000 \
+    --workers 4 \
+    --worker-class geventwebsocket.gunicorn.workers.GeventWebSocketWorker \
+    --timeout 120 \
+    --access-logfile /home/voiceresume/app/logs/access.log \
+    --error-logfile /home/voiceresume/app/logs/error.log \
+    app:app
+
+# Reload command (graceful restart)
+ExecReload=/bin/kill -s HUP $MAINPID
+
+# Stop behavior
+KillMode=mixed
+TimeoutStopSec=10
+KillSignal=SIGTERM
+
+# Security hardening
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/voiceresume/app/uploads /home/voiceresume/app/outputs /home/voiceresume/app/temp /home/voiceresume/app/logs
+
+# Restart policy
+Restart=always
+RestartSec=10
+StartLimitBurst=5
+StartLimitIntervalSec=60
+
+# Resource limits
+LimitNOFILE=65536
+LimitNPROC=4096
+
+[Install]
+WantedBy=multi-user.target

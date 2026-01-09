@@ -1,0 +1,92 @@
+# Voice Resume Backend - Git Ignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# Environment Variables (IMPORTANT - Never commit!)
+.env
+.env.local
+.env.production
+admin_settings.json
+
+# Application Generated Files
+outputs/
+temp/
+uploads/
+logs/
+*.log
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test Files
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Gunicorn
+gunicorn.pid
+
+# Debug files
+debug_*.yaml
+debug_*.json
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Lock files (keep requirements.txt, ignore lock)
+# requirements.lock.txt is optional
+
+# SSL certificates (if stored locally)
+*.pem
+*.key
+*.crt
+*.csr
+
+# Local configuration overrides
+*.local.py
+*.local.json

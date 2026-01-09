@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Resume Builder AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f7fa;
+        }
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 250px;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: white;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+        .nav-item {
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+        }
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255,255,255,0.2);
+        }
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+        }
+        .header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .header h1 {
+            font-size: 28px;
+            color: #333;
+        }
+        .logout-btn {
+            padding: 10px 20px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        .card h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+        .chart-container {
+            height: 300px;
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            padding: 20px 0;
+        }
+        .chart-bar {
+            flex: 1;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 10px;
+            color: white;
+            font-weight: bold;
+        }
+        .chart-label {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">📊 Admin Panel</div>
+        <a href="/admin/" class="nav-item active">📈 Dashboard</a>
+        <a href="/admin/database" class="nav-item">🗄️ Database</a>
+        <a href="/admin/settings" class="nav-item">⚙️ API Settings</a>
+        <a href="/admin/logs" class="nav-item">📝 Logs</a>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Dashboard</h1>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-value" id="totalUsers">-</div>
+                <div class="stat-label">Total Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalResumes">-</div>
+                <div class="stat-label">Total Resumes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalDownloads">-</div>
+                <div class="stat-label">Total Downloads</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="resumesToday">-</div>
+                <div class="stat-label">Resumes Today</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Template Distribution</h2>
+            <div class="chart-container" id="templateChart"></div>
+        </div>
+
+        <div class="card">
+            <h2>Recent Resumes</h2>
+            <table id="recentResumes">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Template</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td colspan="4" class="loading">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        async function loadStats() {
+            try {
+                const response = await fetch('/admin/api/stats');
+                const stats = await response.json();
+                
+                // Update stat cards
+                document.getElementById('totalUsers').textContent = stats.total_users || 0;
+                document.getElementById('totalResumes').textContent = stats.total_resumes || 0;
+                document.getElementById('totalDownloads').textContent = stats.total_downloads || 0;
+                document.getElementById('resumesToday').textContent = stats.resumes_today || 0;
+                
+                // Update template chart
+                const chartContainer = document.getElementById('templateChart');
+                chartContainer.innerHTML = '';
+                
+                const templateDist = stats.template_distribution || {};
+                const maxValue = Math.max(...Object.values(templateDist), 1);
+                
+                for (const [template, count] of Object.entries(templateDist)) {
+                    const height = (count / maxValue) * 250;
+                    const bar = document.createElement('div');
+                    bar.className = 'chart-bar';
+                    bar.style.height = height + 'px';
+                    bar.innerHTML = `<span>${count}</span><div class="chart-label">${template}</div>`;
+                    chartContainer.appendChild(bar);
+                }
+                
+                // Update recent resumes table
+                const tbody = document.querySelector('#recentResumes tbody');
+                tbody.innerHTML = '';
+                
+                (stats.recent_resumes || []).forEach(resume => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${resume.id.substring(0, 8)}...</td>
+                        <td>${resume.title}</td>
+                        <td>${resume.template_id}</td>
+                        <td>${new Date(resume.created_at).toLocaleString()}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+                
+                if (stats.recent_resumes.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color: #666;">No resumes yet</td></tr>';
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+        
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/admin/logout';
+            }
+        }
+        
+        // Load stats on page load
+        loadStats();
+        
+        // Refresh stats every 30 seconds
+        setInterval(loadStats, 30000);
+    </script>
+</body>
+</html>

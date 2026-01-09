@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Settings - Resume Builder AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f7fa;
+        }
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 250px;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: white;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+        .nav-item {
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+        }
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255,255,255,0.2);
+        }
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+        }
+        .header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .header h1 {
+            font-size: 28px;
+            color: #333;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        .card h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .hint {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-secondary {
+            background: #28a745;
+            color: white;
+        }
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .test-results {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+        .test-item {
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">📊 Admin Panel</div>
+        <a href="/admin/" class="nav-item">📈 Dashboard</a>
+        <a href="/admin/database" class="nav-item">🗄️ Database</a>
+        <a href="/admin/settings" class="nav-item active">⚙️ API Settings</a>
+        <a href="/admin/logs" class="nav-item">📝 Logs</a>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>API Settings</h1>
+            <button class="btn btn-primary" onclick="location.href='/admin/'">← Back to Dashboard</button>
+        </div>
+
+        <div class="card">
+            <h2>🤖 Groq AI Configuration</h2>
+            <div class="form-group">
+                <label for="groq_api_key">Groq API Key</label>
+                <input type="password" id="groq_api_key" placeholder="gsk_...">
+                <button type="button" onclick="toggleKeyVisibility('groq_api_key')" style="margin-left: 10px; padding: 8px 12px; border: none; background: #667eea; color: white; border-radius: 6px; cursor: pointer;">👁️ Show</button>
+                <div class="hint">Your Groq API key for AI-powered features</div>
+                <div class="hint" id="groq_key_status" style="margin-top: 8px; font-weight: 600;"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="groq_model">AI Model (Currently Active)</label>
+                <select id="groq_model">
+                    <option value="">Loading models...</option>
+                </select>
+                <div class="hint">Select the AI model to use for resume generation</div>
+                <div class="hint" id="current_model_status" style="margin-top: 8px; font-weight: 600;"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🗄️ Supabase Configuration</h2>
+            <div class="form-group">
+                <label for="supabase_url">Supabase URL</label>
+                <input type="text" id="supabase_url" placeholder="https://xxxxx.supabase.co">
+                <div class="hint">Your Supabase project URL</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="supabase_key">Supabase Anon Key</label>
+                <input type="password" id="supabase_key" placeholder="eyJ...">
+                <button type="button" onclick="toggleKeyVisibility('supabase_key')" style="margin-left: 10px; padding: 8px 12px; border: none; background: #667eea; color: white; border-radius: 6px; cursor: pointer;">👁️ Show</button>
+                <div class="hint">Your Supabase anonymous/public key</div>
+            </div>
+            
+            <div class="hint" id="last_updated" style="margin-top: 15px; color: #667eea; font-weight: 600;"></div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn btn-primary" onclick="saveSettings()">💾 Save All Settings</button>
+            <button class="btn btn-secondary" onclick="testConnections()">🔍 Test Connections</button>
+        </div>
+
+        <div class="test-results" id="testResults" style="display: none;"></div>
+    </div>
+
+    <script>
+        let currentSettings = {};
+
+        function toggleKeyVisibility(fieldId) {
+            const field = document.getElementById(fieldId);
+            const button = event.target;
+            if (field.type === 'password') {
+                field.type = 'text';
+                button.textContent = '🙈 Hide';
+            } else {
+                field.type = 'password';
+                button.textContent = '👁️ Show';
+            }
+        }
+
+        async function loadSettings() {
+            try {
+                const response = await fetch('/admin/api/settings');
+                const settings = await response.json();
+                currentSettings = settings;
+                
+                // Set full keys for editing
+                document.getElementById('groq_api_key').value = settings.groq_api_key || '';
+                document.getElementById('groq_model').value = settings.groq_model || '';
+                document.getElementById('supabase_url').value = settings.supabase_url || '';
+                document.getElementById('supabase_key').value = settings.supabase_key || '';
+                
+                // Show current status
+                if (settings.groq_api_key_masked) {
+                    document.getElementById('groq_key_status').innerHTML = 
+                        `✅ Currently configured: <code>${settings.groq_api_key_masked}</code>`;
+                }
+                
+                if (settings.groq_model) {
+                    document.getElementById('current_model_status').innerHTML = 
+                        `✅ Currently using: <strong>${settings.groq_model}</strong>`;
+                }
+                
+                if (settings.last_updated) {
+                    document.getElementById('last_updated').textContent = 
+                        `Last updated: ${new Date(settings.last_updated).toLocaleString()}`;
+                }
+            } catch (error) {
+                console.error('Error loading settings:', error);
+            }
+        }
+
+        async function loadModels() {
+            try {
+                const response = await fetch('/admin/api/models');
+                const models = await response.json();
+                
+                const select = document.getElementById('groq_model');
+                select.innerHTML = models.groq.map(model => 
+                    `<option value="${model}">${model}</option>`
+                ).join('');
+                
+                // Set the current model after loading
+                if (currentSettings.groq_model) {
+                    select.value = currentSettings.groq_model;
+                }
+            } catch (error) {
+                console.error('Error loading models:', error);
+            }
+        }
+
+        async function saveSettings() {
+            const settings = {
+                groq_api_key: document.getElementById('groq_api_key').value,
+                groq_model: document.getElementById('groq_model').value,
+                supabase_url: document.getElementById('supabase_url').value,
+                supabase_key: document.getElementById('supabase_key').value,
+            };
+
+            try {
+                const response = await fetch('/admin/api/settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(settings)
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert('✅ ' + result.message);
+                    // Reload settings to show updated values
+                    loadSettings();
+                } else {
+                    alert('❌ Error saving settings: ' + (result.error || 'Unknown error'));
+                }
+            } catch (error) {
+                alert('❌ Error: ' + error.message);
+            }
+        }
+
+        async function testConnections() {
+            const resultsDiv = document.getElementById('testResults');
+            resultsDiv.style.display = 'block';
+            resultsDiv.innerHTML = '<div style="text-align: center; padding: 20px;">Testing connections...</div>';
+
+            try {
+                const response = await fetch('/admin/api/settings/test', {
+                    method: 'POST'
+                });
+
+                const results = await response.json();
+                
+                let html = '<h3 style="margin-bottom: 15px;">Connection Test Results</h3>';
+                
+                if (results.groq) {
+                    const status = results.groq.status === 'success' ? 'success' : 'error';
+                    html += `
+                        <div class="test-item">
+                            <span class="status-indicator status-${status}">
+                                ${status === 'success' ? '✅' : '❌'} Groq AI
+                            </span>
+                            <div style="margin-top: 8px; font-size: 14px;">${results.groq.message}</div>
+                        </div>
+                    `;
+                }
+                
+                if (results.supabase) {
+                    const status = results.supabase.status === 'success' ? 'success' : 'error';
+                    html += `
+                        <div class="test-item">
+                            <span class="status-indicator status-${status}">
+                                ${status === 'success' ? '✅' : '❌'} Supabase
+                            </span>
+                            <div style="margin-top: 8px; font-size: 14px;">${results.supabase.message}</div>
+                        </div>
+                    `;
+                }
+                
+                resultsDiv.innerHTML = html;
+            } catch (error) {
+                resultsDiv.innerHTML = `
+                    <div class="test-item">
+                        <span class="status-indicator status-error">❌ Test Failed</span>
+                        <div style="margin-top: 8px;">${error.message}</div>
+                    </div>
+                `;
+            }
+        }
+
+        // Load settings and models on page load
+        loadSettings();
+        loadModels();
+    </script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.6/schema.json
+cv:
+  name: Hamza Akmal
+  headline: AI Developer | Full-Stack Engineer | Data Science Student
+  location: Lahore, Pakistan
+  photo:
+  social_networks:
+    - network: LinkedIn
+      username: HamzaaAkmal
+    - network: GitHub
+      username: HamzaaAkmal
+  custom_connections:
+  sections:
+    summary:
+     - Results-driven AI Developer and Full-Stack Engineer with 3+ years of experience building and deploying real-world applications across web, mobile, and browser platforms. Skilled in AI automation, machine learning, TensorFlow Lite, and modern DevOps practices. Passionate about creating scalable solutions that improve productivity and digital well-being.
+    education:
+      - institution: Superior University
+        area: Data Science
+        degree: BS
+        date:
+        start_date: 2024-08
+        end_date: 2028-12
+        location: Lahore, Pakistan
+        summary:
+        highlights:
+          - 'CGPA: 3.65/4.00'
+          - Coursework in Machine Learning, Artifical Intelligence, and Data Engineering
+          - Active participant in AI/ML research projects hackathons & startup weekends
+    experience:
+      - company: Downlabs
+        position: Lead Developer
+        date: 
+        start_date: 2023-09
+        end_date: present
+        location: Lahore, Pakistan
+        summary:
+        highlights:
+          - Developed Agent OS Agentic Chrome extension on Chrome Web Store
+          - Built LimitX Android app on Google Play Store
+          - Implemented on-device ML models using TensorFlow Lite for real-time content analysis
+          - Managed full product lifecycle from concept to deployment across multiple platforms
+     
+    projects:
+      - name: '[Agent OS - AI Browser Automation](https://chromewebstore.google.com/detail/agent-os-ai-browser-autom/okngcalljddikhljpfhgmikklmmmdkkd)'
+        date:
+        start_date: 2024-09
+        end_date: 2025-11
+        location:
+        summary: AI-powered Chrome extension for intelligent browser automation and web task execution
+        highlights:
+          - Built natural language task interpreter enabling users to automate complex web workflows without coding
+          - Implemented multi-step workflow planning with intelligent form detection, auto-filling that reduced manual work by 60%
+          - Developed web scraping engine supporting data extraction to JSON/CSV with batch processing capabilities
+      - name: '[Sync0.dev - AI Personal Assistant](https://sync0.dev)'
+        date:
+        start_date: 2025-06
+        end_date: 2026-01
+        location:
+        summary: Intelligent voice-enabled personal assistant leveraging MCP servers for task automation
+        highlights:
+          - Architected MCP-based conversational AI assistant with voice input for hands-free operation
+          - Integrated multiple MCP servers to automate daily workflows including scheduling, reminders, and task management
+      - name: '[LimitX - AI NSFW Blocker](https://play.google.com/store/apps/details?id=com.downlabs.limitx.release)'
+        date:
+        start_date: 2024-02
+        end_date: 2024-12
+        location:
+        summary: System-wide AI-powered content filtering app for Android with complete offline functionality
+        highlights:
+          - Engineered system-wide content blocker protecting all apps (TikTok, Instagram, YouTube, Netflix, WhatsApp, etc.)
+          - Deployed on-device TensorFlow Lite model for real-time NSFW detection with zero cloud dependency
+          - Implemented privacy-first architecture with no data collection
+      
+    skills:
+      - label: Programming
+        details: Python, JavaScript, Kotlin, HTML/CSS
+        details_extra: Frameworks & Libraries:FastAPI, Pandas, NumPy, TensorFlow, FastMCP, LangChain, React, Node.js,
+      - label: AI & Machine Learning
+        details: TensorFlow, On-device ML, LoRA Fine-Tuning, NLP, Yolov5
+      - label: Web Development
+        details: Chrome Extensions (Manifest V3), RESTful APIs, Web Scraping, Full-Stack Development
+      - label: Mobile Development
+        details: Android (Kotlin/Java using Prompt Engineering)
+      - label: DevOps & Cloud
+        details: Docker, GitHub Actions, AWS, cPanel, CI/CD Pipelines,
+      - label: Tools & Collaboration
+        details: Git, Slack, Jira, Trello, Agile/Scrum
+    
+design:
+  theme: engineeringresumes
+  colors:
+    name: rgb(0, 0, 0)
+    headline: rgb(0, 0, 0)
+    connections: rgb(0, 0, 0)
+    section_titles: rgb(0, 0, 0)
+    links: rgb(0, 0, 0)
+    footer: rgb(0, 0, 0)
+    top_note: rgb(0, 0, 0)
+  page:
+    size: a4
+    top_margin: 0.6in
+    bottom_margin: 0.6in
+    left_margin: 0.6in
+    right_margin: 0.6in
+    show_footer: false
+    show_top_note: false
+  typography:
+    alignment: justified
+  # page:
+  #     section_titles: false
+  #   bold:
+  #     name: true
+  #     headline: false
+  #     connections: false
+  #     section_titles: true
+  # links:
+  #   underline: false
+  #   show_external_link_icon: false
+  # header:
+  #   alignment: center
+  #   photo_width: 3.5cm
+  #   photo_position: left
+  #   photo_space_left: 0.4cm
+  #   photo_space_right: 0.4cm
+  #   space_below_name: 0.7cm
+  #   space_below_headline: 0.7cm
+  #   space_below_connections: 0.7cm
+  #   connections:
+  #     phone_number_format: national
+  #     hyperlink: true
+  #     show_icons: true
+  #     display_urls_instead_of_usernames: false
+  #     separator: ''
+  #     space_between_connections: 0.5cm
+  # section_titles:
+  #   type: with_partial_line
+  #   line_thickness: 0.5pt
+  #   space_above: 0.5cm
+  #   space_below: 0.3cm
+  # sections:
+  #   allow_page_break: true
+  #   space_between_regular_entries: 1.2em
+  #   space_between_text_based_entries: 0.3em
+  #   show_time_spans_in:
+  #     - experience
+  # entries:
+  #   date_and_location_width: 4.15cm
+  #   side_space: 0.2cm
+  #   space_between_columns: 0.1cm
+  #   allow_page_break: false
+  #   short_second_row: true
+  #   summary:
+  #     space_above: 0cm
+  #     space_left: 0cm
+  #   highlights:
+  #     bullet: •
+  #     nested_bullet: •
+  #     space_left: 0.15cm
+  #     space_above: 0cm
+  #     space_between_items: 0cm
+  #     space_between_bullet_and_text: 0.5em
+  # templates:
+  #   footer: '*NAME -- PAGE_NUMBER/TOTAL_PAGES*'
+  #   top_note: '*LAST_UPDATED CURRENT_DATE*'
+  #   single_date: MONTH_ABBREVIATION YEAR
+  #   date_range: START_DATE – END_DATE
+  #   time_span: HOW_MANY_YEARS YEARS HOW_MANY_MONTHS MONTHS
+  #   one_line_entry:
+  #     main_column: '**LABEL:** DETAILS'
+  #   education_entry:
+  #     main_column: |-
+  #       **INSTITUTION**, AREA
+  #       SUMMARY
+  #       HIGHLIGHTS
+  #     degree_column: '**DEGREE**'
+  #     date_and_location_column: |-
+  #       LOCATION
+  #       DATE
+  #   normal_entry:
+  #     main_column: |-
+  #       **NAME**
+  #       SUMMARY
+  #       HIGHLIGHTS
+  #     date_and_location_column: |-
+  #       LOCATION
+  #       DATE
+  #   experience_entry:
+  #     main_column: |-
+  #       **COMPANY**, POSITION
+  #       SUMMARY
+  #       HIGHLIGHTS
+  #     date_and_location_column: |-
+  #       LOCATION
+  #       DATE
+  #   publication_entry:
+  #     main_column: |-
+  #       **TITLE**
+  #       SUMMARY
+  #       AUTHORS
+  #       URL (JOURNAL)
+  #     date_and_location_column: DATE
+locale:
+  language: english
+  # last_updated: Last updated in
+  # month: month
+  # months: months
+  # year: year
+  # years: years
+  # present: present
+  # month_abbreviations:
+  #   - Jan
+  #   - Feb
+  #   - Mar
+  #   - Apr
+  #   - May
+  #   - June
+  #   - July
+  #   - Aug
+  #   - Sept
+  #   - Oct
+  #   - Nov
+  #   - Dec
+  # month_names:
+  #   - January
+  #   - February
+  #   - March
+  #   - April
+  #   - May
+  #   - June
+  #   - July
+  #   - August
+  #   - September
+  #   - October
+  #   - November
+  #   - December
+settings:
+  current_date: '2026-01-01'
+  render_command:
+    design:
+    locale:
+    typst_path: rendercv_output\NAME_IN_SNAKE_CASE_CV.typ
+    pdf_path: rendercv_output\NAME_IN_SNAKE_CASE_CV.pdf
+    markdown_path: rendercv_output\NAME_IN_SNAKE_CASE_CV.md
+    html_path: rendercv_output\NAME_IN_SNAKE_CASE_CV.html
+    png_path: rendercv_output\NAME_IN_SNAKE_CASE_CV.png
+    dont_generate_markdown: false
+    dont_generate_html: false
+    dont_generate_typst: false
+    dont_generate_pdf: false
+    dont_generate_png: false
+  bold_keywords: []

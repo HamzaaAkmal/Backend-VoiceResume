@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Manager - Resume Builder AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f7fa;
+        }
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 250px;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: white;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+        .nav-item {
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+        }
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255,255,255,0.2);
+        }
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+        }
+        .header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .header h1 {
+            font-size: 28px;
+            color: #333;
+        }
+        .table-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .table-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #667eea;
+            transition: all 0.3s;
+        }
+        .table-btn:hover, .table-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+            position: sticky;
+            top: 0;
+        }
+        .table-container {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .page-btn {
+            padding: 8px 16px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .page-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-edit, .btn-delete {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .btn-edit {
+            background: #28a745;
+            color: white;
+        }
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal.show {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        .form-group textarea {
+            min-height: 100px;
+            font-family: monospace;
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .btn-save, .btn-cancel {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-save {
+            background: #667eea;
+            color: white;
+        }
+        .btn-cancel {
+            background: #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">📊 Admin Panel</div>
+        <a href="/admin/" class="nav-item">📈 Dashboard</a>
+        <a href="/admin/database" class="nav-item active">🗄️ Database</a>
+        <a href="/admin/settings" class="nav-item">⚙️ API Settings</a>
+        <a href="/admin/logs" class="nav-item">📝 Logs</a>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Database Manager</h1>
+            <button class="table-btn" onclick="location.href='/admin/'">← Back to Dashboard</button>
+        </div>
+
+        <div class="table-selector" id="tableSelector"></div>
+
+        <div class="card">
+            <div class="table-container">
+                <table id="dataTable">
+                    <thead id="tableHead"></thead>
+                    <tbody id="tableBody">
+                        <tr><td colspan="10" style="text-align:center; padding: 40px;">Select a table to view data</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <h2>Edit Record</h2>
+            <div id="editForm"></div>
+            <div class="modal-buttons">
+                <button class="btn-save" onclick="saveRecord()">Save Changes</button>
+                <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentTable = null;
+        let currentPage = 1;
+        let currentRecord = null;
+
+        async function loadTables() {
+            const response = await fetch('/admin/api/tables');
+            const tables = await response.json();
+            
+            const selector = document.getElementById('tableSelector');
+            tables.forEach(table => {
+                const btn = document.createElement('button');
+                btn.className = 'table-btn';
+                btn.textContent = table.name;
+                btn.onclick = () => loadTableData(table.name);
+                selector.appendChild(btn);
+            });
+        }
+
+        async function loadTableData(tableName, page = 1) {
+            currentTable = tableName;
+            currentPage = page;
+            
+            // Update active button
+            document.querySelectorAll('.table-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent === tableName);
+            });
+            
+            const response = await fetch(`/admin/api/table/${tableName}?page=${page}`);
+            const result = await response.json();
+            
+            if (result.data && result.data.length > 0) {
+                // Create table headers
+                const headers = Object.keys(result.data[0]);
+                const thead = document.getElementById('tableHead');
+                thead.innerHTML = `<tr>${headers.map(h => `<th>${h}</th>`).join('')}<th>Actions</th></tr>`;
+                
+                // Create table body
+                const tbody = document.getElementById('tableBody');
+                tbody.innerHTML = result.data.map(row => {
+                    const cells = headers.map(key => {
+                        let value = row[key];
+                        if (typeof value === 'object') value = JSON.stringify(value);
+                        if (typeof value === 'string' && value.length > 50) value = value.substring(0, 50) + '...';
+                        return `<td>${value || '-'}</td>`;
+                    }).join('');
+                    
+                    return `<tr>
+                        ${cells}
+                        <td class="actions">
+                            <button class="btn-edit" onclick='editRecord(${JSON.stringify(row)})'>Edit</button>
+                            <button class="btn-delete" onclick="deleteRecord('${row.id}')">Delete</button>
+                        </td>
+                    </tr>`;
+                }).join('');
+                
+                // Create pagination
+                const pagination = document.getElementById('pagination');
+                pagination.innerHTML = '';
+                for (let i = 1; i <= result.total_pages; i++) {
+                    const btn = document.createElement('button');
+                    btn.className = 'page-btn' + (i === page ? ' active' : '');
+                    btn.textContent = i;
+                    btn.onclick = () => loadTableData(tableName, i);
+                    pagination.appendChild(btn);
+                }
+            } else {
+                document.getElementById('tableBody').innerHTML = '<tr><td colspan="10" style="text-align:center;">No data found</td></tr>';
+            }
+        }
+
+        function editRecord(record) {
+            currentRecord = record;
+            const form = document.getElementById('editForm');
+            form.innerHTML = Object.keys(record).map(key => `
+                <div class="form-group">
+                    <label>${key}</label>
+                    ${key === 'id' || key.includes('_at') 
+                        ? `<input type="text" id="field_${key}" value="${record[key]}" disabled>`
+                        : typeof record[key] === 'object'
+                        ? `<textarea id="field_${key}">${JSON.stringify(record[key], null, 2)}</textarea>`
+                        : `<input type="text" id="field_${key}" value="${record[key] || ''}">`
+                    }
+                </div>
+            `).join('');
+            
+            document.getElementById('editModal').classList.add('show');
+        }
+
+        async function saveRecord() {
+            const formData = {};
+            const inputs = document.querySelectorAll('#editForm input:not([disabled]), #editForm textarea');
+            inputs.forEach(input => {
+                const key = input.id.replace('field_', '');
+                let value = input.value;
+                try {
+                    if (input.tagName === 'TEXTAREA') {
+                        value = JSON.parse(value);
+                    }
+                } catch (e) {}
+                formData[key] = value;
+            });
+            
+            const response = await fetch(`/admin/api/table/${currentTable}/${currentRecord.id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+            });
+            
+            if (response.ok) {
+                alert('Record updated successfully');
+                closeModal();
+                loadTableData(currentTable, currentPage);
+            } else {
+                alert('Error updating record');
+            }
+        }
+
+        async function deleteRecord(id) {
+            if (!confirm('Are you sure you want to delete this record?')) return;
+            
+            const response = await fetch(`/admin/api/table/${currentTable}/${id}`, {
+                method: 'DELETE'
+            });
+            
+            if (response.ok) {
+                alert('Record deleted successfully');
+                loadTableData(currentTable, currentPage);
+            } else {
+                alert('Error deleting record');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('editModal').classList.remove('show');
+        }
+
+        loadTables();
+    </script>
+</body>
+</html>

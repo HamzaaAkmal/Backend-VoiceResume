@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Preview - Voice to Resume</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/dracula.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/yaml/yaml.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0f0f1a;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .CodeMirror {
+            height: calc(100vh - 200px) !important;
+            font-size: 13px;
+            border-radius: 12px;
+        }
+        
+        .preview-frame {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .preview-frame iframe {
+            width: 100%;
+            height: calc(100vh - 200px);
+            border: none;
+        }
+        
+        .btn-gradient {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        }
+        
+        .template-btn {
+            transition: all 0.2s ease;
+        }
+        
+        .template-btn.active {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            border-color: transparent;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        
+        .status-synced { background: #10b981; }
+        .status-syncing { background: #f59e0b; animation: pulse 1s infinite; }
+        .status-error { background: #ef4444; }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen">
+    <!-- Header -->
+    <header class="glass fixed w-full z-50 px-6 py-4">
+        <div class="max-w-full mx-auto flex justify-between items-center">
+            <a href="/" class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center">
+                    <i class="fas fa-eye text-white"></i>
+                </div>
+                <span class="text-xl font-bold">Live <span class="text-purple-400">Preview</span></span>
+            </a>
+            
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center space-x-2 text-sm">
+                    <div id="status-dot" class="status-dot status-synced"></div>
+                    <span id="status-text" class="text-gray-400">Ready</span>
+                </div>
+                
+                <div class="flex space-x-2">
+                    <button class="template-btn active px-3 py-1.5 rounded-lg text-sm border border-white/20" data-template="classic">Classic</button>
+                    <button class="template-btn px-3 py-1.5 rounded-lg text-sm border border-white/20" data-template="moderncv">ModernCV</button>
+                    <button class="template-btn px-3 py-1.5 rounded-lg text-sm border border-white/20" data-template="engineeringresumes">Engineering</button>
+                    <button class="template-btn px-3 py-1.5 rounded-lg text-sm border border-white/20" data-template="sb2nov">SB2Nov</button>
+                </div>
+                
+                <button id="generate-btn" class="btn-gradient px-4 py-2 rounded-lg text-sm font-medium">
+                    <i class="fas fa-download mr-2"></i>Generate PDF
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-8 px-4">
+        <div class="max-w-full mx-auto">
+            <div class="grid grid-cols-2 gap-4 h-[calc(100vh-120px)]">
+                <!-- YAML Editor -->
+                <div class="glass rounded-2xl p-4">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="font-semibold">YAML Editor</h2>
+                        <div class="flex space-x-2">
+                            <button id="load-sample" class="text-sm text-purple-400 hover:text-purple-300">
+                                <i class="fas fa-magic mr-1"></i>Load Sample
+                            </button>
+                            <button id="copy-yaml" class="text-sm text-gray-400 hover:text-white">
+                                <i class="fas fa-copy mr-1"></i>Copy
+                            </button>
+                        </div>
+                    </div>
+                    <textarea id="yaml-editor"></textarea>
+                </div>
+                
+                <!-- Preview -->
+                <div class="glass rounded-2xl p-4">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="font-semibold">PDF Preview</h2>
+                        <button id="refresh-preview" class="text-sm text-gray-400 hover:text-white">
+                            <i class="fas fa-sync-alt mr-1"></i>Refresh
+                        </button>
+                    </div>
+                    <div class="preview-frame">
+                        <div id="preview-content" class="p-6 bg-white text-gray-800 min-h-full overflow-auto" style="height: calc(100vh - 200px);">
+                            <div class="text-center text-gray-400 py-20">
+                                <i class="fas fa-file-alt text-4xl mb-4"></i>
+                                <p>Edit YAML to see live preview</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 hidden">
+        <div class="text-center">
+            <div class="w-16 h-16 border-4 border-purple-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <p id="loading-text" class="text-xl">Generating preview...</p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize CodeMirror
+        const editor = CodeMirror.fromTextArea(document.getElementById('yaml-editor'), {
+            mode: 'yaml',
+            theme: 'dracula',
+            lineNumbers: true,
+            lineWrapping: true,
+            tabSize: 2,
+            indentWithTabs: false
+        });
+        
+        // Sample YAML
+        const sampleYAML = `# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.6/schema.json
+cv:
+  name: John Doe
+  headline: Software Engineer | Full-Stack Developer
+  location: San Francisco, CA
+  social_networks:
+    - network: LinkedIn
+      username: johndoe
+    - network: GitHub
+      username: johndoe
+    - network: Email
+      username: john@example.com
+  sections:
+    summary:
+      - Results-oriented software engineer with 5+ years of experience building scalable web applications. Specialized in React, Node.js, and cloud architecture. Led teams that delivered products serving 1M+ users.
+    education:
+      - institution: Stanford University
+        area: Computer Science
+        degree: BS
+        start_date: 2014-09
+        end_date: 2018-06
+        location: Stanford, CA
+        highlights:
+          - 'GPA: 3.8/4.0'
+          - Dean's List all semesters
+    experience:
+      - company: TechCorp Inc.
+        position: Senior Software Engineer
+        start_date: 2021-01
+        end_date: present
+        location: San Francisco, CA
+        highlights:
+          - Architected microservices platform handling 10M daily requests
+          - Reduced API latency by 40% through caching optimization
+          - Led team of 5 engineers in agile development
+      - company: StartupXYZ
+        position: Full-Stack Developer
+        start_date: 2018-07
+        end_date: 2020-12
+        location: Palo Alto, CA
+        highlights:
+          - Built React dashboard used by 50K+ monthly active users
+          - Implemented CI/CD pipeline reducing deployment time by 60%
+    skills:
+      - label: Languages
+        details: Python, JavaScript, TypeScript, Go, SQL
+      - label: Frameworks
+        details: React, Node.js, Django, FastAPI, Next.js
+      - label: Cloud & DevOps
+        details: AWS, Docker, Kubernetes, Terraform, GitHub Actions
+
+design:
+  theme: engineeringresumes
+  page:
+    size: a4
+    top_margin: 0.6in
+    bottom_margin: 0.6in
+    left_margin: 0.6in
+    right_margin: 0.6in
+    show_footer: false`;
+        
+        // State
+        let currentTemplate = 'classic';
+        let debounceTimer = null;
+        
+        // Elements
+        const templateBtns = document.querySelectorAll('.template-btn');
+        const statusDot = document.getElementById('status-dot');
+        const statusText = document.getElementById('status-text');
+        const previewContent = document.getElementById('preview-content');
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load sample on first load
+            editor.setValue(sampleYAML);
+            
+            // Set up event listeners
+            editor.on('change', () => {
+                clearTimeout(debounceTimer);
+                setStatus('syncing', 'Updating...');
+                debounceTimer = setTimeout(updatePreview, 1000);
+            });
+            
+            templateBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    templateBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentTemplate = btn.dataset.template;
+                    updatePreview();
+                });
+            });
+            
+            document.getElementById('load-sample').addEventListener('click', () => {
+                editor.setValue(sampleYAML);
+                updatePreview();
+            });
+            
+            document.getElementById('copy-yaml').addEventListener('click', () => {
+                navigator.clipboard.writeText(editor.getValue());
+                statusText.textContent = 'Copied!';
+                setTimeout(() => setStatus('synced', 'Ready'), 1500);
+            });
+            
+            document.getElementById('refresh-preview').addEventListener('click', updatePreview);
+            
+            document.getElementById('generate-btn').addEventListener('click', generatePDF);
+            
+            // Initial preview
+            updatePreview();
+        });
+        
+        function setStatus(status, text) {
+            statusDot.className = `status-dot status-${status}`;
+            statusText.textContent = text;
+        }
+        
+        async function updatePreview() {
+            const yaml = editor.getValue();
+            
+            try {
+                const response = await fetch('/api/preview-yaml', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        yaml: yaml,
+                        template: currentTemplate
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success && data.html) {
+                    previewContent.innerHTML = data.html;
+                    setStatus('synced', 'Ready');
+                } else if (data.error) {
+                    previewContent.innerHTML = `
+                        <div class="text-center text-red-500 py-20">
+                            <i class="fas fa-exclamation-triangle text-4xl mb-4"></i>
+                            <p class="font-medium">Preview Error</p>
+                            <p class="text-sm mt-2">${data.error}</p>
+                        </div>
+                    `;
+                    setStatus('error', 'Error');
+                } else {
+                    // Show YAML preview if HTML not available
+                    showYAMLPreview(yaml);
+                    setStatus('synced', 'Ready');
+                }
+            } catch (error) {
+                console.error('Preview error:', error);
+                showYAMLPreview(yaml);
+                setStatus('error', 'Preview unavailable');
+            }
+        }
+        
+        function showYAMLPreview(yaml) {
+            // Parse YAML and show basic preview
+            try {
+                // Simple regex-based extraction
+                const name = yaml.match(/name:\s*(.+)/)?.[1] || 'Name';
+                const headline = yaml.match(/headline:\s*(.+)/)?.[1] || 'Title';
+                const location = yaml.match(/location:\s*(.+)/)?.[1] || '';
+                
+                previewContent.innerHTML = `
+                    <div class="max-w-2xl mx-auto">
+                        <div class="border-b-2 border-gray-200 pb-4 mb-4">
+                            <h1 class="text-2xl font-bold text-gray-900">${name}</h1>
+                            <p class="text-gray-600">${headline}</p>
+                            ${location ? `<p class="text-sm text-gray-500">${location}</p>` : ''}
+                        </div>
+                        <div class="text-sm text-gray-500 text-center py-8">
+                            <p>Full preview requires RenderCV to be installed.</p>
+                            <p class="mt-2">Click "Generate PDF" to create the final document.</p>
+                        </div>
+                    </div>
+                `;
+            } catch (e) {
+                previewContent.innerHTML = `
+                    <div class="text-center text-gray-400 py-20">
+                        <i class="fas fa-code text-4xl mb-4"></i>
+                        <p>Enter valid YAML to see preview</p>
+                    </div>
+                `;
+            }
+        }
+        
+        async function generatePDF() {
+            const yaml = editor.getValue();
+            
+            document.getElementById('loading-overlay').classList.remove('hidden');
+            
+            try {
+                // Generate YAML to CV data and then generate
+                const response = await fetch('/api/generate-cv', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        yaml_content: yaml,
+                        one_page: false
+                    })
+                });
+                
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'my_cv_package.zip';
+                    a.click();
+                    URL.revokeObjectURL(url);
+                } else {
+                    alert('Failed to generate PDF. Please check your YAML.');
+                }
+            } catch (error) {
+                console.error('Generation error:', error);
+                alert('Failed to generate PDF.');
+            }
+            
+            document.getElementById('loading-overlay').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

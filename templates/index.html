@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice to Resume - AI-Powered CV Generator</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .pulse-ring {
+            animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1); opacity: 0.3; }
+            100% { transform: scale(0.8); opacity: 0.5; }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .btn-gradient {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gradient:hover {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            transform: scale(1.02);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="glass fixed w-full z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center">
+                    <i class="fas fa-microphone-alt text-white"></i>
+                </div>
+                <span class="text-xl font-bold text-gray-800">Voice<span class="gradient-text">2Resume</span></span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#features" class="text-gray-600 hover:text-indigo-600 transition">Features</a>
+                <a href="#how-it-works" class="text-gray-600 hover:text-indigo-600 transition">How it Works</a>
+                <a href="#templates" class="text-gray-600 hover:text-indigo-600 transition">Templates</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-white/20 text-white text-sm mb-6">
+                    <i class="fas fa-sparkles mr-2"></i>
+                    AI-Powered Resume Builder
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                    Create Your CV<br>
+                    <span class="text-yellow-300">With Your Voice</span>
+                </h1>
+                <p class="text-xl text-white/80 max-w-2xl mx-auto mb-10">
+                    The world's first voice-to-resume builder. Just talk naturally to our AI, 
+                    and watch your professional CV build in real-time. No typing, no formatting—just conversation.
+                </p>
+                
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="/voice-mode" class="btn-gradient px-12 py-5 rounded-xl text-white font-bold text-xl shadow-2xl flex items-center justify-center space-x-3 hover:scale-105 transition-transform">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>Start Voice Call</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    
+                    <a href="/form-mode" class="bg-white px-12 py-5 rounded-xl text-indigo-600 font-bold text-xl shadow-2xl flex items-center justify-center space-x-3 hover:scale-105 transition-transform border-2 border-white">
+                        <i class="fas fa-edit"></i>
+                        <span>Use Form Instead</span>
+                    </a>
+                </div>
+                
+                <p class="text-center text-white/60 mt-6 text-sm">
+                    <i class="fas fa-magic"></i> World's First Voice-to-CV Experience
+                </p>
+            </div>
+            
+            <!-- Demo Preview -->
+            <div class="relative max-w-4xl mx-auto">
+                <div class="glass rounded-3xl p-8 shadow-2xl">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    </div>
+                    <div class="bg-gray-100 rounded-2xl p-6">
+                        <div class="flex items-start space-x-4 mb-4">
+                            <div class="w-10 h-10 rounded-full bg-indigo-500 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-robot text-white"></i>
+                            </div>
+                            <div class="bg-white rounded-2xl rounded-tl-none p-4 shadow-sm">
+                                <p class="text-gray-700">Hey! I'm Alex, your AI career advisor. Let's create an amazing CV together. What's your name and current job title?</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 justify-end">
+                            <div class="bg-indigo-500 text-white rounded-2xl rounded-tr-none p-4 shadow-sm">
+                                <p>I'm Sarah Chen, a Full-Stack Developer with 5 years of experience...</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-user text-gray-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Floating badges -->
+                <div class="absolute -top-4 -right-4 glass px-4 py-2 rounded-xl shadow-lg floating">
+                    <span class="text-sm font-semibold text-indigo-600">🎤 Voice Input</span>
+                </div>
+                <div class="absolute -bottom-4 -left-4 glass px-4 py-2 rounded-xl shadow-lg floating" style="animation-delay: 0.5s;">
+                    <span class="text-sm font-semibold text-green-600">✓ AI Detection Proof</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">Why Voice2Resume?</h2>
+                <p class="text-white/70 text-lg">The smartest way to build a professional resume</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="glass rounded-2xl p-8 card-hover">
+                    <div class="feature-icon bg-indigo-100 text-indigo-600 mb-6">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Voice Call Experience</h3>
+                    <p class="text-gray-600">World's first voice-to-CV builder. Talk naturally to our AI in real-time—like a phone call with a career advisor.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="glass rounded-2xl p-8 card-hover">
+                    <div class="feature-icon bg-green-100 text-green-600 mb-6">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Beats AI Detection</h3>
+                    <p class="text-gray-600">Content is humanized to avoid clichés and patterns that HR systems flag as AI-generated. Your voice, refined.</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="glass rounded-2xl p-8 card-hover">
+                    <div class="feature-icon bg-purple-100 text-purple-600 mb-6">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">5 Pro Templates</h3>
+                    <p class="text-gray-600">Get your CV in Classic, Modern, Engineering, SB2Nov, and RenderCV formats. Download all as a ZIP.</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="glass rounded-2xl p-8 card-hover">
+                    <div class="feature-icon bg-yellow-100 text-yellow-600 mb-6">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Live Preview</h3>
+                    <p class="text-gray-600">Watch your resume build in real-time. Edit YAML directly and see changes instantly.</p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="glass rounded-2xl p-8 card-hover">
+                    <div class="feature-icon bg-pink-100 text-pink-600 mb-6">
+                        <i class="fas fa-compress-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">One-Page Optimizer</h3>
+                    <p class="text-gray-600">Too much content? We'll help you create a powerful one-page version that hits all the highlights.</p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="glass rounded-2xl p-8 card-hover">
+                    <div class="feature-icon bg-blue-100 text-blue-600 mb-6">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Lightning Fast</h3>
+                    <p class="text-gray-600">Powered by Groq's ultra-fast AI. Generate your complete CV package in under a minute.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section id="how-it-works" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">How It Works</h2>
+                <p class="text-white/70 text-lg">Three simple steps to your perfect CV</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-6 text-3xl font-bold text-white">1</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Start Voice Call</h3>
+                    <p class="text-white/70">Click "Start Voice Call" and begin a natural conversation with Alex, your AI career advisor.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-6 text-3xl font-bold text-white">2</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Talk & Watch It Build</h3>
+                    <p class="text-white/70">Answer questions using voice (press Ctrl+Z) or type. Watch your CV form fill automatically in real-time.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-6 text-3xl font-bold text-white">3</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Download & Share</h3>
+                    <p class="text-white/70">Review, edit if needed, and download your CV package in 5 professional templates instantly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Templates Preview -->
+    <section id="templates" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">Professional Templates</h2>
+                <p class="text-white/70 text-lg">Choose from 5 industry-standard designs</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <div class="glass rounded-xl p-4 text-center card-hover cursor-pointer">
+                    <div class="bg-gray-200 rounded-lg h-40 mb-3 flex items-center justify-center">
+                        <i class="fas fa-file-alt text-4xl text-gray-400"></i>
+                    </div>
+                    <span class="font-semibold text-gray-700">Classic</span>
+                </div>
+                <div class="glass rounded-xl p-4 text-center card-hover cursor-pointer">
+                    <div class="bg-gray-200 rounded-lg h-40 mb-3 flex items-center justify-center">
+                        <i class="fas fa-file-alt text-4xl text-gray-400"></i>
+                    </div>
+                    <span class="font-semibold text-gray-700">ModernCV</span>
+                </div>
+                <div class="glass rounded-xl p-4 text-center card-hover cursor-pointer">
+                    <div class="bg-gray-200 rounded-lg h-40 mb-3 flex items-center justify-center">
+                        <i class="fas fa-file-alt text-4xl text-gray-400"></i>
+                    </div>
+                    <span class="font-semibold text-gray-700">Engineering</span>
+                </div>
+                <div class="glass rounded-xl p-4 text-center card-hover cursor-pointer">
+                    <div class="bg-gray-200 rounded-lg h-40 mb-3 flex items-center justify-center">
+                        <i class="fas fa-file-alt text-4xl text-gray-400"></i>
+                    </div>
+                    <span class="font-semibold text-gray-700">SB2Nov</span>
+                </div>
+                <div class="glass rounded-xl p-4 text-center card-hover cursor-pointer">
+                    <div class="bg-gray-200 rounded-lg h-40 mb-3 flex items-center justify-center">
+                        <i class="fas fa-file-alt text-4xl text-gray-400"></i>
+                    </div>
+                    <span class="font-semibold text-gray-700">RenderCV</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="glass rounded-3xl p-12 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Ready to Create Your Perfect CV?</h2>
+                <p class="text-gray-600 text-lg mb-8">Join the revolution—create your CV with just your voice. It's that simple.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="/voice-mode" class="btn-gradient px-12 py-5 rounded-xl text-white font-semibold text-lg shadow-xl flex items-center justify-center space-x-3">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>Start Voice Call Now</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="/form-mode" class="bg-white px-12 py-5 rounded-xl text-indigo-600 font-semibold text-lg shadow-xl flex items-center justify-center space-x-3 border-2 border-indigo-600 hover:bg-indigo-50">
+                        <i class="fas fa-edit"></i>
+                        <span>Or Use Form</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 border-t border-white/10">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-white/60">© 2026 Voice2Resume. Built with 💜 using RenderCV & Groq AI</p>
+        </div>
+    </footer>
+</body>
+</html>

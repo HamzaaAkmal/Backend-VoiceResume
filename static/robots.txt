@@ -1,0 +1,19 @@
+# Voice Resume API - Robots.txt
+# Domain: server.voiceresume.xyz
+
+User-agent: *
+
+# Block all crawlers from admin and API
+Disallow: /admin/
+Disallow: /api/
+
+# Allow health check
+Allow: /health
+
+# Block output and upload directories
+Disallow: /outputs/
+Disallow: /uploads/
+Disallow: /temp/
+
+# Sitemap (if you have one)
+# Sitemap: https://server.voiceresume.xyz/sitemap.xml

@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional CV Builder - Voice2Resume</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        body {
+            background: #18181b;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border-radius: 25px;
+        }
+        
+        .glass-strong {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border-radius: 25px;
+        }
+        
+        .form-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: white;
+        }
+        
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .form-input:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1), 0 1px 2px rgba(0, 0, 0, 0.05);
+            outline: none;
+        }
+        
+        .section-tab {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        
+        .section-tab.active {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+        }
+        
+        .section-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #fff, transparent);
+        }
+        
+        .entry-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed rgba(255, 255, 255, 0.15);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .entry-card:hover {
+            border-color: #8b5cf6;
+            background: rgba(139, 92, 246, 0.08);
+            border-style: solid;
+            box-shadow: 0 4px 16px rgba(139, 92, 246, 0.2);
+        }
+        
+        .btn-gradient {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            box-shadow: 0 4px 14px rgba(139, 92, 246, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-gradient:hover::before {
+            left: 100%;
+        }
+        
+        .btn-gradient:hover {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        .btn-gradient:active {
+            transform: translateY(0);
+        }
+        
+        .progress-bar {
+            height: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .shimmer {
+            background: linear-gradient(90deg, 
+                rgba(255,255,255,0) 0%, 
+                rgba(255,255,255,0.1) 50%, 
+                rgba(255,255,255,0) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .tooltip {
+            position: relative;
+        }
+        
+        .tooltip:hover::after {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 8px 12px;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            font-size: 12px;
+            border-radius: 6px;
+            white-space: nowrap;
+            margin-bottom: 8px;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body class="text-white">
+    <!-- Header -->
+    <header class="w-full z-50 px-3 sm:px-6 py-3 sm:py-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-center gap-2 sm:gap-4">
+                <!-- Logo -->
+                <a href="/" class="glass px-3 py-2 sm:px-4 sm:py-3 flex items-center space-x-2 sm:space-x-3 hover:bg-white/10 transition">
+                    <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 flex items-center justify-center">
+                        <i class="fas fa-file-alt text-white text-xs sm:text-sm"></i>
+                    </div>
+                    <div class="hidden xs:block">
+                        <span class="text-base sm:text-lg font-bold tracking-tight">Voice<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">2Resume</span></span>
+                    </div>
+                </a>
+                
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- AI Badge -->
+                    <div class="hidden lg:flex glass px-4 py-3">
+                        <div class="flex items-center space-x-4 text-sm">
+                            <div class="flex items-center space-x-2 text-green-400">
+                                <i class="fas fa-check-circle"></i>
+                                <span>AI-Powered</span>
+                            </div>
+                            <div class="w-px h-4 bg-white/20"></div>
+                            <div class="flex items-center space-x-2 text-blue-400">
+                                <i class="fas fa-sparkles"></i>
+                                <span>ATS-Friendly</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="max-w-7xl mx-auto mt-3 sm:mt-4 px-3 sm:px-0">
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill" style="width: 14%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <div class="pb-12 px-4">
+        <!-- Main Content -->
+        <main class="pb-12 px-4">
+        <div class="max-w-5xl mx-auto">
+            <!-- Form Panel -->
+            <div class="glass-strong rounded-2xl p-8 shadow-2xl">
+                <!-- Section Progress Indicator -->
+                <div class="flex items-center justify-between mb-8 pb-6 border-b border-white/10">
+                    <div>
+                        <h2 class="text-2xl font-bold mb-1" id="section-title">Personal Information</h2>
+                        <p class="text-sm text-gray-400" id="section-description">Let's start with your basic details</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400" id="section-number">1/7</div>
+                        <div class="text-xs text-gray-500 mt-1">Section</div>
+                    </div>
+                </div>
+                        
+                        <!-- Section Tabs -->
+                        <div class="flex flex-wrap gap-2 mb-6 p-1 glass rounded-xl">
+                            <button class="section-tab active px-4 py-3 rounded-lg text-sm font-medium flex items-center space-x-2 flex-1 justify-center min-w-fit" data-section="personal">
+                                <i class="fas fa-user"></i>
+                                <span class="hidden sm:inline">Personal</span>
+                            </button>
+                            <button class="section-tab px-4 py-3 rounded-lg text-sm font-medium bg-white/5 flex items-center space-x-2 flex-1 justify-center min-w-fit" data-section="summary">
+                                <i class="fas fa-align-left"></i>
+                                <span class="hidden sm:inline">Summary</span>
+                            </button>
+                            <button class="section-tab px-4 py-3 rounded-lg text-sm font-medium bg-white/5 flex items-center space-x-2 flex-1 justify-center min-w-fit" data-section="education">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span class="hidden sm:inline">Education</span>
+                            </button>
+                            <button class="section-tab px-4 py-3 rounded-lg text-sm font-medium bg-white/5 flex items-center space-x-2 flex-1 justify-center min-w-fit" data-section="experience">
+                                <i class="fas fa-briefcase"></i>
+                                <span class="hidden sm:inline">Experience</span>
+                            </button>
+                            <button class="section-tab px-4 py-3 rounded-lg text-sm font-medium bg-white/5 flex items-center space-x-2 flex-1 justify-center min-w-fit" data-section="projects">
+                                <i class="fas fa-code"></i>
+                                <span class="hidden sm:inline">Projects</span>
+                            </button>
+                            <button class="section-tab px-4 py-3 rounded-lg text-sm font-medium bg-white/5 flex items-center space-x-2 flex-1 justify-center min-w-fit" data-section="skills">
+                                <i class="fas fa-tools"></i>
+                                <span class="hidden sm:inline">Skills</span>
+                            </button>
+                            <button class="section-tab px-4 py-3 rounded-lg text-sm font-medium bg-white/5 flex items-center space-x-2 flex-1 justify-center min-w-fit" data-section="design">
+                                <i class="fas fa-palette"></i>
+                                <span class="hidden sm:inline">Design</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Personal Info Section -->
+                        <div id="section-personal" class="section-content">
+                            <!-- Voice Input for Personal Info -->
+                            <button class="voice-section-btn glass rounded-xl p-3 mb-4 w-full border-l-4 border-purple-500 flex items-center justify-between hover:bg-white/5 transition" data-section="personal">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-microphone text-purple-400 text-lg"></i>
+                                    <span class="text-white font-semibold">🎙️ Fill Personal Info with Voice</span>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-400"></i>
+                            </button>
+                            
+                            <!-- Section Tip -->
+                            <div class="glass rounded-xl p-4 mb-6 border-l-4 border-blue-500">
+                                <div class="flex items-start space-x-3">
+                                    <i class="fas fa-info-circle text-blue-400 mt-1"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-white mb-1">Pro Tip</h4>
+                                        <p class="text-sm text-gray-400">Use a professional email address and ensure all contact information is up-to-date. Your LinkedIn profile should be complete and match your CV.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">
+                                        Full Name <span class="text-red-400">*</span>
+                                    </label>
+                                    <input type="text" id="name" class="form-input w-full px-4 py-3 rounded-xl" placeholder="John Doe">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">
+                                        Professional Title <span class="text-red-400">*</span>
+                                    </label>
+                                    <input type="text" id="headline" class="form-input w-full px-4 py-3 rounded-xl" placeholder="Senior Software Engineer">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">Location</label>
+                                    <input type="text" id="location" class="form-input w-full px-4 py-3 rounded-xl" placeholder="San Francisco, CA">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">
+                                        Email Address <span class="text-red-400">*</span>
+                                    </label>
+                                    <input type="email" id="email" class="form-input w-full px-4 py-3 rounded-xl" placeholder="john.doe@example.com">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">Phone Number</label>
+                                    <input type="tel" id="phone" class="form-input w-full px-4 py-3 rounded-xl" placeholder="+1 (555) 123-4567">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">LinkedIn Profile</label>
+                                    <input type="text" id="linkedin" class="form-input w-full px-4 py-3 rounded-xl" placeholder="linkedin.com/in/johndoe">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">GitHub Profile</label>
+                                    <input type="text" id="github" class="form-input w-full px-4 py-3 rounded-xl" placeholder="github.com/johndoe">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">Portfolio Website</label>
+                                    <input type="text" id="website" class="form-input w-full px-4 py-3 rounded-xl" placeholder="johndoe.com">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Summary Section -->
+                        <div id="section-summary" class="section-content hidden">
+                            <!-- Voice Input for Summary -->
+                            <button class="voice-section-btn glass rounded-xl p-3 mb-4 w-full border-l-4 border-purple-500 flex items-center justify-between hover:bg-white/5 transition" data-section="summary">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-microphone text-purple-400 text-lg"></i>
+                                    <span class="text-white font-semibold">🎙️ Fill Summary with Voice</span>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-400"></i>
+                            </button>
+                            
+                            <!-- Section Tip -->
+                            <div class="glass rounded-xl p-4 mb-6 border-l-4 border-purple-500">
+                                <div class="flex items-start space-x-3">
+                                    <i class="fas fa-magic text-purple-400 mt-1"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-white mb-1">Writing Guide</h4>
+                                        <p class="text-sm text-gray-400">Craft a compelling 2-4 sentence summary highlighting your expertise, key achievements, and what makes you unique. Avoid generic phrases like "hard-working" or "team player".</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label class="block text-sm font-medium text-gray-300">Professional Summary</label>
+                                    <button id="ai-enhance-summary" class="btn-gradient px-4 py-2 rounded-lg text-xs font-semibold flex items-center space-x-2 hover:shadow-lg transition">
+                                        <i class="fas fa-magic"></i>
+                                        <span>AI Rewrite</span>
+                                    </button>
+                                </div>
+                                <textarea id="summary" rows="6" class="form-input w-full px-4 py-3 rounded-xl resize-none" 
+                                    placeholder="Example: Results-driven Software Engineer with 5+ years building scalable web applications. Led development of features serving 2M+ users, reducing page load time by 40%. Specialized in React, Node.js, and cloud architecture. Passionate about creating elegant solutions to complex problems."></textarea>
+                                <div class="mt-3 flex items-center justify-between text-xs text-gray-500">
+                                    <span><i class="fas fa-check-circle text-green-400 mr-1"></i> Keep it under 4 sentences</span>
+                                    <span id="summary-chars">0 characters</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Education Section -->
+                        <div id="section-education" class="section-content hidden">
+                            <!-- Voice Input for Education -->
+                            <button class="voice-section-btn glass rounded-xl p-3 mb-4 w-full border-l-4 border-purple-500 flex items-center justify-between hover:bg-white/5 transition" data-section="education">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-microphone text-purple-400 text-lg"></i>
+                                    <span class="text-white font-semibold">🎙️ Fill Education with Voice</span>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-400"></i>
+                            </button>
+                            
+                            <div id="education-entries" class="space-y-4">
+                                <!-- Education entries will be added here -->
+                            </div>
+                            <button id="add-education" class="w-full entry-card rounded-xl p-4 mt-4 text-center hover:text-purple-400">
+                                <i class="fas fa-plus mr-2"></i>Add Education
+                            </button>
+                        </div>
+                        
+                        <!-- Experience Section -->
+                        <div id="section-experience" class="section-content hidden">
+                            <!-- Voice Input for Experience -->
+                            <button class="voice-section-btn glass rounded-xl p-3 mb-4 w-full border-l-4 border-purple-500 flex items-center justify-between hover:bg-white/5 transition" data-section="experience">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-microphone text-purple-400 text-lg"></i>
+                                    <span class="text-white font-semibold">🎙️ Fill Experience with Voice</span>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-400"></i>
+                            </button>
+                            
+                            <div id="experience-entries" class="space-y-4">
+                                <!-- Experience entries will be added here -->
+                            </div>
+                            <button id="add-experience" class="w-full entry-card rounded-xl p-4 mt-4 text-center hover:text-purple-400">
+                                <i class="fas fa-plus mr-2"></i>Add Experience
+                            </button>
+                        </div>
+                        
+                        <!-- Projects Section -->
+                        <div id="section-projects" class="section-content hidden">
+                            <!-- Voice Input for Projects -->
+                            <button class="voice-section-btn glass rounded-xl p-3 mb-4 w-full border-l-4 border-purple-500 flex items-center justify-between hover:bg-white/5 transition" data-section="projects">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-microphone text-purple-400 text-lg"></i>
+                                    <span class="text-white font-semibold">🎙️ Fill Projects with Voice</span>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-400"></i>
+                            </button>
+                            
+                            <div id="project-entries" class="space-y-4">
+                                <!-- Project entries will be added here -->
+                            </div>
+                            <button id="add-project" class="w-full entry-card rounded-xl p-4 mt-4 text-center hover:text-purple-400">
+                                <i class="fas fa-plus mr-2"></i>Add Project
+                            </button>
+                        </div>
+                        
+                        <!-- Skills Section -->
+                        <div id="section-skills" class="section-content hidden">
+                            <!-- Voice Input for Skills -->
+                            <button class="voice-section-btn glass rounded-xl p-3 mb-4 w-full border-l-4 border-purple-500 flex items-center justify-between hover:bg-white/5 transition" data-section="skills">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-microphone text-purple-400 text-lg"></i>
+                                    <span class="text-white font-semibold">🎙️ Fill Skills with Voice</span>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-400"></i>
+                            </button>
+                            
+                            <div id="skill-entries" class="space-y-4">
+                                <!-- Skill entries will be added here -->
+                            </div>
+                            <button id="add-skill" class="w-full entry-card rounded-xl p-4 mt-4 text-center hover:text-purple-400">
+                                <i class="fas fa-plus mr-2"></i>Add Skill Category
+                            </button>
+                        </div>
+                        
+                        <!-- Design Customization Section -->
+                        <div id="section-design" class="section-content hidden">
+                            <div class="space-y-6">
+                                <!-- Colors -->
+                                <div class="glass rounded-xl p-4">
+                                    <h3 class="font-medium mb-4"><i class="fas fa-palette mr-2"></i>Colors</h3>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm text-gray-400 mb-2">Primary Color (Accent)</label>
+                                            <div class="flex items-center gap-3">
+                                                <input type="color" id="primary-color" value="#0077B5" class="w-12 h-10 rounded cursor-pointer">
+                                                <input type="text" id="primary-color-hex" class="form-input flex-1 px-4 py-2 rounded-lg text-white focus:outline-none" value="#0077B5">
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm text-gray-400 mb-2">Color Presets</label>
+                                            <div class="flex gap-2">
+                                                <button onclick="setColor('#0077B5')" class="w-8 h-8 rounded-full bg-blue-600 hover:ring-2 ring-white" title="LinkedIn Blue"></button>
+                                                <button onclick="setColor('#000000')" class="w-8 h-8 rounded-full bg-black border border-gray-600 hover:ring-2 ring-white" title="Black"></button>
+                                                <button onclick="setColor('#1a5f7a')" class="w-8 h-8 rounded-full bg-teal-700 hover:ring-2 ring-white" title="Teal"></button>
+                                                <button onclick="setColor('#7c3aed')" class="w-8 h-8 rounded-full bg-purple-600 hover:ring-2 ring-white" title="Purple"></button>
+                                                <button onclick="setColor('#dc2626')" class="w-8 h-8 rounded-full bg-red-600 hover:ring-2 ring-white" title="Red"></button>
+                                                <button onclick="setColor('#059669')" class="w-8 h-8 rounded-full bg-green-600 hover:ring-2 ring-white" title="Green"></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Typography -->
+                                <div class="glass rounded-xl p-4">
+                                    <h3 class="font-medium mb-4"><i class="fas fa-font mr-2"></i>Typography</h3>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm text-gray-400 mb-2">Font Family</label>
+                                            <select id="font-family" class="form-input w-full px-4 py-2 rounded-lg text-white focus:outline-none bg-white/10">
+                                                <option value="">Default (Theme Default)</option>
+                                                <option value="Source Sans 3">Source Sans 3</option>
+                                                <option value="Roboto">Roboto</option>
+                                                <option value="Open Sans">Open Sans</option>
+                                                <option value="Lato">Lato</option>
+                                                <option value="Ubuntu">Ubuntu</option>
+                                                <option value="Noto Sans">Noto Sans</option>
+                                                <option value="Poppins">Poppins</option>
+                                                <option value="Raleway">Raleway</option>
+                                                <option value="EB Garamond">EB Garamond (Serif)</option>
+                                                <option value="Libertinus Serif">Libertinus Serif</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm text-gray-400 mb-2">Font Size</label>
+                                            <select id="font-size" class="form-input w-full px-4 py-2 rounded-lg text-white focus:outline-none bg-white/10">
+                                                <option value="">Default</option>
+                                                <option value="9pt">9pt (Compact)</option>
+                                                <option value="10pt" selected>10pt (Standard)</option>
+                                                <option value="11pt">11pt (Comfortable)</option>
+                                                <option value="12pt">12pt (Large)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Page Layout -->
+                                <div class="glass rounded-xl p-4">
+                                    <h3 class="font-medium mb-4"><i class="fas fa-file mr-2"></i>Page Layout</h3>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm text-gray-400 mb-2">Page Size</label>
+                                            <select id="page-size" class="form-input w-full px-4 py-2 rounded-lg text-white focus:outline-none bg-white/10">
+                                                <option value="letterpaper">Letter (US)</option>
+                                                <option value="a4paper">A4 (International)</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm text-gray-400 mb-2">Date Column Width (cm)</label>
+                                            <input type="number" id="date-width" class="form-input w-full px-4 py-2 rounded-lg text-white focus:outline-none" value="3.5" step="0.1" min="2" max="6">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Margins -->
+                                <div class="glass rounded-xl p-4">
+                                    <h3 class="font-medium mb-4"><i class="fas fa-expand-arrows-alt mr-2"></i>Margins (inches)</h3>
+                                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                        <div>
+                                            <label class="block text-sm text-gray-400 mb-2">Top</label>
+                                            <input type="number" id="margin-top" class="form-input w-full px-4 py-2 rounded-lg text-white focus:outline-none" value="0.5" step="0.1" min="0.2" max="1.5">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm text-gray-400 mb-2">Bottom</label>
+                                            <input type="number" id="margin-bottom" class="form-input w-full px-4 py-2 rounded-lg text-white focus:outline-none" value="0.5" step="0.1" min="0.2" max="1.5">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm text-gray-400 mb-2">Left</label>
+                                            <input type="number" id="margin-left" class="form-input w-full px-4 py-2 rounded-lg text-white focus:outline-none" value="0.5" step="0.1" min="0.2" max="1.5">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm text-gray-400 mb-2">Right</label>
+                                            <input type="number" id="margin-right" class="form-input w-full px-4 py-2 rounded-lg text-white focus:outline-none" value="0.5" step="0.1" min="0.2" max="1.5">
+                                        </div>
+                                    </div>
+                                    <div class="mt-3 flex gap-2">
+                                        <button onclick="setMargins(0.4, 0.4, 0.4, 0.4)" class="text-xs bg-white/10 px-3 py-1 rounded hover:bg-white/20">Compact</button>
+                                        <button onclick="setMargins(0.5, 0.5, 0.5, 0.5)" class="text-xs bg-white/10 px-3 py-1 rounded hover:bg-white/20">Standard</button>
+                                        <button onclick="setMargins(0.75, 0.75, 0.75, 0.75)" class="text-xs bg-white/10 px-3 py-1 rounded hover:bg-white/20">Spacious</button>
+                                        <button onclick="setMargins(1.0, 1.0, 1.0, 1.0)" class="text-xs bg-white/10 px-3 py-1 rounded hover:bg-white/20">Wide</button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Spacing -->
+                                <div class="glass rounded-xl p-4">
+                                    <h3 class="font-medium mb-4"><i class="fas fa-arrows-alt-v mr-2"></i>Spacing (cm)</h3>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm text-gray-400 mb-2">Between Sections</label>
+                                            <input type="number" id="section-spacing" class="form-input w-full px-4 py-2 rounded-lg text-white focus:outline-none" value="0.3" step="0.05" min="0.1" max="1">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm text-gray-400 mb-2">Between Entries</label>
+                                            <input type="number" id="entry-spacing" class="form-input w-full px-4 py-2 rounded-lg text-white focus:outline-none" value="0.2" step="0.05" min="0.05" max="0.5">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Additional Options -->
+                                <div class="glass rounded-xl p-4">
+                                    <h3 class="font-medium mb-4"><i class="fas fa-cog mr-2"></i>Additional Options</h3>
+                                    <div class="space-y-3">
+                                        <label class="flex items-center gap-3 cursor-pointer">
+                                            <input type="checkbox" id="header-separator" class="w-5 h-5 rounded bg-white/10">
+                                            <span class="text-sm">Show header separator line</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Navigation & Generate -->
+                        <div class="mt-12 pt-8 border-t border-white/10">
+                            <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                                <button id="prev-section" class="w-full sm:w-auto glass px-8 py-4 rounded-xl font-medium hover:bg-white/10 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2" disabled>
+                                    <i class="fas fa-arrow-left"></i>
+                                    <span>Previous</span>
+                                </button>
+                                
+                                <div class="text-center">
+                                    <div class="flex items-center space-x-2 text-sm text-gray-400">
+                                        <i class="fas fa-info-circle"></i>
+                                        <span id="fields-filled">0 required fields filled</span>
+                                    </div>
+                                </div>
+                                
+                                <button id="next-section" class="w-full sm:w-auto btn-gradient px-8 py-4 rounded-xl font-semibold flex items-center justify-center space-x-2 shadow-xl">
+                                    <span>Next Section</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                            
+                            <!-- Generate CV Button (shown on last section) -->
+                            <div id="final-actions" class="hidden mt-8">
+                                <div class="glass rounded-xl p-6 text-center">
+                                    <h3 class="text-xl font-bold mb-3">Ready to Generate Your CV?</h3>
+                                    <p class="text-gray-400 mb-6">Your professional CV will be AI-enhanced and exported in multiple formats</p>
+                                    
+                                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+                                        <label class="flex items-center space-x-3 cursor-pointer">
+                                            <input type="checkbox" id="one-page-opt" class="w-5 h-5 rounded bg-white/10 border-2 border-white/20 checked:bg-purple-600 checked:border-purple-600">
+                                            <span class="text-sm text-gray-300">Optimize for one page</span>
+                                        </label>
+                                        
+                                        <div class="flex items-center space-x-2">
+                                            <label class="text-sm text-gray-300">Template:</label>
+                                            <select id="template-select" class="glass rounded-lg px-4 py-2 text-sm focus:outline-none border border-white/20">
+                                                <option value="classic">Classic</option>
+                                                <option value="moderncv">ModernCV</option>
+                                                <option value="engineeringresumes" selected>Engineering</option>
+                                                <option value="sb2nov">SB2Nov</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <button id="generate-cv" class="btn-gradient px-12 py-4 rounded-xl font-bold text-lg inline-flex items-center space-x-3 shadow-2xl">
+                                        <i class="fas fa-download"></i>
+                                        <span>Generate & Download CV</span>
+                                        <i class="fas fa-sparkles"></i>
+                                    </button>
+                                    
+                                    <div class="mt-4 flex items-center justify-center space-x-6 text-xs text-gray-500">
+                                        <span><i class="fas fa-file-pdf text-red-400 mr-1"></i> PDF</span>
+                                        <span><i class="fas fa-file-code text-blue-400 mr-1"></i> LaTeX</span>
+                                        <span><i class="fas fa-file-alt text-green-400 mr-1"></i> Markdown</span>
+                                        <span><i class="fas fa-code text-purple-400 mr-1"></i> HTML</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="fixed inset-0 bg-black/95 backdrop-blur-md flex items-center justify-center z-50 hidden">
+        <div class="glass-strong bg-gray-900/95 text-center max-w-md mx-auto px-6 py-8 rounded-3xl shadow-2xl">
+            <!-- Modern Spinner -->
+            <div class="relative w-32 h-32 mx-auto mb-8">
+                <!-- Outer rotating ring -->
+                <div class="absolute inset-0 rounded-full border-4 border-transparent border-t-purple-500 border-r-indigo-500 animate-spin"></div>
+                <!-- Middle rotating ring -->
+                <div class="absolute inset-3 rounded-full border-4 border-transparent border-t-pink-500 border-l-purple-500 animate-spin-slow"></div>
+                <!-- Inner pulsing circle -->
+                <div class="absolute inset-6 rounded-full bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 animate-pulse flex items-center justify-center">
+                    <i class="fas fa-file-alt text-white text-2xl"></i>
+                </div>
+            </div>
+            
+            <!-- Loading Text -->
+            <h3 id="loading-text" class="text-2xl font-bold mb-3 text-white">Processing...</h3>
+            <p class="text-gray-400 text-sm mb-6">Please wait while we create your professional CV</p>
+            
+            <!-- Progress Steps -->
+            <div class="bg-gray-800/80 rounded-xl p-4 text-left space-y-3 border border-white/10">
+                <div class="flex items-center space-x-3 transition-all" id="step-1">
+                    <div class="w-6 h-6 rounded-full bg-purple-500/20 flex items-center justify-center">
+                        <i class="fas fa-circle-notch fa-spin text-purple-400 text-xs"></i>
+                    </div>
+                    <span class="text-sm text-gray-400">AI humanizing content...</span>
+                </div>
+                <div class="flex items-center space-x-3 transition-all opacity-50" id="step-2">
+                    <div class="w-6 h-6 rounded-full bg-gray-700 flex items-center justify-center">
+                        <i class="fas fa-circle text-gray-600 text-xs"></i>
+                    </div>
+                    <span class="text-sm text-gray-500">Generating CV formats...</span>
+                </div>
+                <div class="flex items-center space-x-3 transition-all opacity-50" id="step-3">
+                    <div class="w-6 h-6 rounded-full bg-gray-700 flex items-center justify-center">
+                        <i class="fas fa-circle text-gray-600 text-xs"></i>
+                    </div>
+                    <span class="text-sm text-gray-500">Creating package...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(-360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 3s linear infinite;
+        }
+    </style>
+
+    <script>
+        // State
+        let currentSection = 'personal';
+        const sections = ['personal', 'summary', 'education', 'experience', 'projects', 'skills', 'design'];
+        let educationCount = 0;
+        let experienceCount = 0;
+        let projectCount = 0;
+        let skillCount = 0;
+        
+        const sectionInfo = {
+            personal: { title: 'Personal Information', description: "Let's start with your basic details", number: 1 },
+            summary: { title: 'Professional Summary', description: 'Tell your story in a few powerful sentences', number: 2 },
+            education: { title: 'Education', description: 'Your academic background and achievements', number: 3 },
+            experience: { title: 'Work Experience', description: 'Showcase your professional journey', number: 4 },
+            projects: { title: 'Projects', description: 'Highlight your best work and contributions', number: 5 },
+            skills: { title: 'Skills', description: 'List your technical and professional capabilities', number: 6 },
+            design: { title: 'Design & Customization', description: 'Personalize your CV appearance', number: 7 }
+        };
+        
+        // Elements
+        const sectionTabs = document.querySelectorAll('.section-tab');
+        const prevBtn = document.getElementById('prev-section');
+        const nextBtn = document.getElementById('next-section');
+        const generateBtn = document.getElementById('generate-cv');
+        const templateSelect = document.getElementById('template-select');
+        const progressFill = document.getElementById('progress-fill');
+        const sectionTitle = document.getElementById('section-title');
+        const sectionDescription = document.getElementById('section-description');
+        const sectionNumber = document.getElementById('section-number');
+        const finalActions = document.getElementById('final-actions');
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            setupEventListeners();
+            updateNavButtons();
+            updateProgress();
+            
+            // Character counter for summary
+            const summaryField = document.getElementById('summary');
+            if (summaryField) {
+                summaryField.addEventListener('input', () => {
+                    const charCount = summaryField.value.length;
+                    document.getElementById('summary-chars').textContent = `${charCount} characters`;
+                });
+            }
+        });
+        
+        function setupEventListeners() {
+            // Section tabs
+            sectionTabs.forEach(tab => {
+                tab.addEventListener('click', () => switchSection(tab.dataset.section));
+            });
+            
+            // Navigation
+            prevBtn.addEventListener('click', prevSection);
+            nextBtn.addEventListener('click', nextSection);
+            
+            // Add entry buttons
+            document.getElementById('add-education').addEventListener('click', addEducationEntry);
+            document.getElementById('add-experience').addEventListener('click', addExperienceEntry);
+            document.getElementById('add-project').addEventListener('click', addProjectEntry);
+            document.getElementById('add-skill').addEventListener('click', addSkillEntry);
+            
+            // Generate
+            generateBtn.addEventListener('click', generateCV);
+            
+            // AI Enhance Summary
+            document.getElementById('ai-enhance-summary').addEventListener('click', aiEnhanceSummary);
+            
+            // Track form changes for progress
+            document.querySelectorAll('.form-input').forEach(input => {
+                input.addEventListener('input', updateProgress);
+            });
+            
+            // Setup section-specific voice input
+            setupSectionVoiceInput();
+        }
+        
+        // Voice Recording (section-specific)
+        let voiceRecorder = {
+            mediaRecorder: null,
+            audioChunks: [],
+            isRecording: false,
+            startTime: null,
+            timerInterval: null,
+            currentSection: null
+        };
+        
+        function setupSectionVoiceInput() {
+            // Add event listeners to all voice section buttons
+            document.querySelectorAll('.voice-section-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const section = btn.getAttribute('data-section');
+                    showVoiceRecordingModal(section);
+                });
+            });
+            
+            // Keyboard shortcut for recording (only when modal is open)
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey && e.key === 'z' && voiceRecorder.currentSection) {
+                    e.preventDefault();
+                    if (!voiceRecorder.isRecording) {
+                        startSectionRecording();
+                    }
+                }
+            });
+            
+            document.addEventListener('keyup', (e) => {
+                if ((e.key === 'Control' || e.key === 'z') && voiceRecorder.isRecording) {
+                    stopSectionRecording();
+                }
+            });
+        }
+        
+        function showVoiceRecordingModal(section) {
+            voiceRecorder.currentSection = section;
+            
+            const modal = document.createElement('div');
+            modal.id = 'voiceModal';
+            modal.className = 'fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="glass-strong rounded-2xl p-8 max-w-lg w-full mx-4 shadow-2xl">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl font-bold text-white">🎙️ Voice Input: ${capitalize(section)}</h3>
+                        <button onclick="closeVoiceModal()" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+                    </div>
+                    
+                    <div class="bg-white/5 rounded-lg p-4 mb-6">
+                        <h5 class="font-semibold text-white mb-2 flex items-center gap-2">
+                            <i class="fas fa-lightbulb text-yellow-400"></i>
+                            What to say:
+                        </h5>
+                        <div class="text-sm text-gray-300 space-y-1 ml-6">
+                            ${getVoiceGuidelines(section)}
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div id="voiceIdleState" class="text-center">
+                            <button onclick="startSectionRecording()" class="bg-red-500 hover:bg-red-600 text-white px-8 py-4 rounded-xl font-semibold flex items-center space-x-3 mx-auto transition">
+                                <i class="fas fa-circle text-xs animate-pulse"></i>
+                                <span>Hold Ctrl+Z to Record</span>
+                            </button>
+                            <p class="text-xs text-gray-400 mt-3">Or click button to start</p>
+                        </div>
+                        
+                        <div id="voiceRecordingState" class="hidden bg-red-500/20 border border-red-500 rounded-lg p-4 text-center">
+                            <div class="flex items-center justify-center space-x-3">
+                                <div class="recording-pulse"></div>
+                                <span class="text-white font-semibold">Recording... <span id="sectionRecordingTimer">00:00</span></span>
+                            </div>
+                            <p class="text-sm text-gray-300 mt-2">Release Ctrl+Z or click Stop</p>
+                            <button onclick="stopSectionRecording()" class="mt-3 bg-gray-700 hover:bg-gray-600 text-white px-6 py-2 rounded-lg">Stop</button>
+                        </div>
+                        
+                        <div id="voiceProcessingState" class="hidden bg-blue-500/20 border border-blue-500 rounded-lg p-4 text-center">
+                            <div class="flex items-center justify-center space-x-3">
+                                <i class="fas fa-spinner fa-spin text-blue-400"></i>
+                                <span class="text-white font-semibold">Processing...</span>
+                            </div>
+                            <p class="text-sm text-gray-300 mt-2">Extracting information from your voice</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            requestMicrophonePermission();
+        }
+        
+        function getVoiceGuidelines(section) {
+            const guidelines = {
+                personal: `
+                    <p>✓ Your full name and professional title</p>
+                    <p>✓ Email, phone number, and location</p>
+                    <p>✓ LinkedIn, GitHub, or portfolio links</p>
+                `,
+                summary: `
+                    <p>✓ Your role and years of experience</p>
+                    <p>✓ Key specializations and technologies</p>
+                    <p>✓ Major achievements or impact</p>
+                `,
+                education: `
+                    <p>✓ Degree name and major</p>
+                    <p>✓ University or institution name</p>
+                    <p>✓ Graduation year and GPA (if strong)</p>
+                `,
+                experience: `
+                    <p>✓ Job title and company name</p>
+                    <p>✓ Start and end dates</p>
+                    <p>✓ Key responsibilities and achievements</p>
+                    <p>✓ Metrics and quantifiable results</p>
+                `,
+                projects: `
+                    <p>✓ Project name and description</p>
+                    <p>✓ Technologies and tools used</p>
+                    <p>✓ Your role and contributions</p>
+                    <p>✓ Links to demo or source code</p>
+                `,
+                skills: `
+                    <p>✓ Technical skills and tools</p>
+                    <p>✓ Programming languages</p>
+                    <p>✓ Frameworks and technologies</p>
+                `
+            };
+            return guidelines[section] || '<p>Describe your information clearly</p>';
+        }
+        
+        function capitalize(str) {
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+        
+        function closeVoiceModal() {
+            const modal = document.getElementById('voiceModal');
+            if (modal) modal.remove();
+            voiceRecorder.currentSection = null;
+            if (voiceRecorder.isRecording) {
+                stopSectionRecording();
+            }
+        }
+        
+        async function requestMicrophonePermission() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                stream.getTracks().forEach(track => track.stop());
+            } catch (err) {
+                showNotification('Microphone permission required. Please allow access.', 'error');
+            }
+        }
+        
+        async function startSectionRecording() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                voiceRecorder.mediaRecorder = new MediaRecorder(stream);
+                voiceRecorder.audioChunks = [];
+                voiceRecorder.isRecording = true;
+                voiceRecorder.startTime = Date.now();
+                
+                voiceRecorder.mediaRecorder.ondataavailable = (event) => {
+                    voiceRecorder.audioChunks.push(event.data);
+                };
+                
+                voiceRecorder.mediaRecorder.onstop = async () => {
+                    const audioBlob = new Blob(voiceRecorder.audioChunks, { type: 'audio/webm' });
+                    await processSectionVoice(audioBlob);
+                };
+                
+                voiceRecorder.mediaRecorder.start();
+                
+                document.getElementById('voiceIdleState').classList.add('hidden');
+                document.getElementById('voiceRecordingState').classList.remove('hidden');
+                
+                voiceRecorder.timerInterval = setInterval(updateSectionTimer, 100);
+                
+            } catch (err) {
+                showNotification('Failed to start recording: ' + err.message, 'error');
+            }
+        }
+        
+        function updateSectionTimer() {
+            if (!voiceRecorder.isRecording) return;
+            
+            const elapsed = Date.now() - voiceRecorder.startTime;
+            const seconds = Math.floor(elapsed / 1000);
+            const minutes = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            
+            const timerEl = document.getElementById('sectionRecordingTimer');
+            if (timerEl) {
+                timerEl.textContent = `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }
+            
+            if (seconds >= 120) {
+                stopSectionRecording();
+            }
+        }
+        
+        function stopSectionRecording() {
+            if (!voiceRecorder.isRecording) return;
+            
+            voiceRecorder.isRecording = false;
+            clearInterval(voiceRecorder.timerInterval);
+            
+            if (voiceRecorder.mediaRecorder && voiceRecorder.mediaRecorder.state !== 'inactive') {
+                voiceRecorder.mediaRecorder.stop();
+                voiceRecorder.mediaRecorder.stream.getTracks().forEach(track => track.stop());
+            }
+        }
+        
+        async function processSectionVoice(audioBlob) {
+            document.getElementById('voiceRecordingState').classList.add('hidden');
+            document.getElementById('voiceProcessingState').classList.remove('hidden');
+            
+            try {
+                const formData = new FormData();
+                formData.append('audio', audioBlob, 'section_voice.webm');
+                
+                const transcribeResponse = await fetch('/api/voice/transcribe-bulk', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!transcribeResponse.ok) {
+                    throw new Error('Transcription failed');
+                }
+                
+                const transcribeData = await transcribeResponse.json();
+                const transcript = transcribeData.text;
+                
+                const extractResponse = await fetch('/api/voice/extract-section-data', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        transcript: transcript,
+                        section: voiceRecorder.currentSection
+                    })
+                });
+                
+                if (!extractResponse.ok) {
+                    throw new Error('Data extraction failed');
+                }
+                
+                const sectionData = await extractResponse.json();
+                fillSectionData(voiceRecorder.currentSection, sectionData);
+                
+                closeVoiceModal();
+                showNotification(`✅ ${capitalize(voiceRecorder.currentSection)} section filled!`, 'success');
+                
+            } catch (err) {
+                console.error('Voice processing error:', err);
+                document.getElementById('voiceProcessingState').classList.add('hidden');
+                document.getElementById('voiceIdleState').classList.remove('hidden');
+                showNotification('❌ ' + err.message, 'error');
+            }
+        }
+        
+        function fillSectionData(section, data) {
+            if (section === 'personal' && data.personal_info) {
+                const fields = ['name', 'headline', 'email', 'phone', 'location', 'linkedin', 'github', 'website'];
+                fields.forEach(field => {
+                    const value = data.personal_info[field] || data.personal_info[field === 'headline' ? 'title' : field];
+                    if (value) setFieldValue(field, value);
+                });
+            }
+            
+            if (section === 'summary' && data.summary) {
+                setFieldValue('summary', data.summary);
+            }
+            
+            if (section === 'education' && data.education && data.education.length > 0) {
+                data.education.forEach(edu => {
+                    addEducationEntry();
+                    const entries = document.getElementById('education-entries').children;
+                    const entry = entries[entries.length - 1];
+                    
+                    // Use class names to find inputs
+                    const institutionInput = entry.querySelector('.edu-institution');
+                    const degreeInput = entry.querySelector('.edu-degree');
+                    const areaInput = entry.querySelector('.edu-area');
+                    const locationInput = entry.querySelector('.edu-location');
+                    const startInput = entry.querySelector('.edu-start');
+                    const endInput = entry.querySelector('.edu-end');
+                    const gpaInput = entry.querySelector('.edu-gpa');
+                    const highlightsInput = entry.querySelector('.edu-highlights');
+                    
+                    if (institutionInput && edu.institution) institutionInput.value = edu.institution;
+                    if (degreeInput && edu.degree) degreeInput.value = edu.degree;
+                    if (areaInput && edu.area) areaInput.value = edu.area;
+                    if (locationInput && edu.location) locationInput.value = edu.location;
+                    if (startInput && edu.start_date) startInput.value = edu.start_date;
+                    if (endInput && edu.end_date) endInput.value = edu.end_date;
+                    if (gpaInput && edu.gpa) gpaInput.value = edu.gpa;
+                    if (highlightsInput && edu.highlights) {
+                        highlightsInput.value = Array.isArray(edu.highlights) ? edu.highlights.join('\n') : edu.highlights;
+                    }
+                });
+            }
+            
+            if (section === 'experience' && data.experiences && data.experiences.length > 0) {
+                data.experiences.forEach(exp => {
+                    addExperienceEntry();
+                    const entries = document.getElementById('experience-entries').children;
+                    const entry = entries[entries.length - 1];
+                    
+                    // Use class names to find inputs
+                    const companyInput = entry.querySelector('.exp-company');
+                    const positionInput = entry.querySelector('.exp-position');
+                    const locationInput = entry.querySelector('.exp-location');
+                    const startInput = entry.querySelector('.exp-start');
+                    const endInput = entry.querySelector('.exp-end');
+                    const highlightsInput = entry.querySelector('.exp-highlights');
+                    
+                    if (companyInput && exp.company) companyInput.value = exp.company;
+                    if (positionInput && exp.position) positionInput.value = exp.position;
+                    if (locationInput && exp.location) locationInput.value = exp.location;
+                    if (startInput && exp.start_date) startInput.value = exp.start_date;
+                    if (endInput && exp.end_date) endInput.value = exp.end_date;
+                    if (highlightsInput && exp.highlights) {
+                        highlightsInput.value = Array.isArray(exp.highlights) ? exp.highlights.join('\n') : exp.highlights;
+                    }
+                });
+            }
+            
+            if (section === 'projects' && data.projects && data.projects.length > 0) {
+                data.projects.forEach(proj => {
+                    addProjectEntry();
+                    const entries = document.getElementById('project-entries').children;
+                    const entry = entries[entries.length - 1];
+                    
+                    // Use class names to find inputs
+                    const nameInput = entry.querySelector('.proj-name');
+                    const urlInput = entry.querySelector('.proj-url');
+                    const startInput = entry.querySelector('.proj-start');
+                    const endInput = entry.querySelector('.proj-end');
+                    const summaryInput = entry.querySelector('.proj-summary');
+                    const highlightsInput = entry.querySelector('.proj-highlights');
+                    
+                    if (nameInput && proj.name) nameInput.value = proj.name;
+                    if (urlInput && proj.url) urlInput.value = proj.url;
+                    if (startInput && proj.start_date) startInput.value = proj.start_date;
+                    if (endInput && proj.end_date) endInput.value = proj.end_date;
+                    if (summaryInput && proj.description) summaryInput.value = proj.description;
+                    if (highlightsInput && proj.highlights) {
+                        highlightsInput.value = Array.isArray(proj.highlights) ? proj.highlights.join('\n') : proj.highlights;
+                    }
+                });
+            }
+            
+            if (section === 'skills' && data.skills) {
+                ['technical', 'soft', 'languages'].forEach(skillType => {
+                    if (data.skills[skillType] && data.skills[skillType].length > 0) {
+                        addSkillEntry();
+                        const entries = document.getElementById('skill-entries').children;
+                        const entry = entries[entries.length - 1];
+                        
+                        // Use class names to find inputs
+                        const labelInput = entry.querySelector('.skill-label');
+                        const detailsInput = entry.querySelector('.skill-details');
+                        
+                        if (labelInput) labelInput.value = capitalize(skillType) + ' Skills';
+                        if (detailsInput) {
+                            detailsInput.value = Array.isArray(data.skills[skillType]) 
+                                ? data.skills[skillType].join(', ') 
+                                : data.skills[skillType];
+                        }
+                    }
+                });
+            }
+            
+            updateProgress();
+        }
+        
+        function setFieldValue(id, value) {
+            const field = document.getElementById(id);
+            if (field && value) {
+                field.value = value;
+                field.style.background = '#dbeafe';
+                setTimeout(() => {
+                    field.style.background = '';
+                }, 1000);
+            }
+        }
+        
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-6 z-50 px-6 py-4 rounded-xl shadow-2xl text-white font-semibold max-w-md animate-fade-in ${
+                type === 'success' ? 'bg-green-500' : 
+                type === 'error' ? 'bg-red-500' : 
+                'bg-blue-500'
+            }`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => notification.remove(), 300);
+            }, 5000);
+        }
+        
+        function switchSection(section) {
+            currentSection = section;
+            
+            // Update header info
+            const info = sectionInfo[section];
+            sectionTitle.textContent = info.title;
+            sectionDescription.textContent = info.description;
+            sectionNumber.textContent = `${info.number}/7`;
+            
+            // Update tabs
+            sectionTabs.forEach(tab => {
+                if (tab.dataset.section === section) {
+                    tab.classList.add('active');
+                    tab.classList.remove('bg-white/5');
+                } else {
+                    tab.classList.remove('active');
+                    tab.classList.add('bg-white/5');
+                }
+            });
+            
+            // Update content
+            document.querySelectorAll('.section-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            document.getElementById(`section-${section}`).classList.remove('hidden');
+            
+            updateNavButtons();
+            updateProgress();
+            
+            // Show/hide final actions
+            if (section === 'design') {
+                finalActions.classList.remove('hidden');
+            } else {
+                finalActions.classList.add('hidden');
+            }
+            
+            // Smooth scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function prevSection() {
+            const currentIndex = sections.indexOf(currentSection);
+            if (currentIndex > 0) {
+                switchSection(sections[currentIndex - 1]);
+            }
+        }
+        
+        function nextSection() {
+            const currentIndex = sections.indexOf(currentSection);
+            if (currentIndex < sections.length - 1) {
+                switchSection(sections[currentIndex + 1]);
+            }
+        }
+        
+        function updateNavButtons() {
+            const currentIndex = sections.indexOf(currentSection);
+            prevBtn.disabled = currentIndex === 0;
+            
+            if (currentIndex === sections.length - 1) {
+                nextBtn.classList.add('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+            }
+        }
+        
+        function updateProgress() {
+            // Calculate progress based on filled fields
+            const requiredFields = ['name', 'headline', 'email'];
+            let filledCount = 0;
+            
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (field && field.value.trim()) {
+                    filledCount++;
+                }
+            });
+            
+            // Update fields filled indicator
+            document.getElementById('fields-filled').textContent = `${filledCount}/${requiredFields.length} required fields filled`;
+            
+            // Calculate overall progress
+            const currentIndex = sections.indexOf(currentSection);
+            const baseProgress = (currentIndex / sections.length) * 100;
+            const sectionProgress = (1 / sections.length) * (filledCount / requiredFields.length) * 100;
+            const totalProgress = Math.min(baseProgress + sectionProgress, 100);
+            
+            progressFill.style.width = `${totalProgress}%`;
+        }
+        
+        function addEducationEntry() {
+            educationCount++;
+            const container = document.getElementById('education-entries');
+            const entry = document.createElement('div');
+            entry.className = 'glass rounded-xl p-6 relative';
+            entry.innerHTML = `
+                <div class="absolute top-4 right-4">
+                    <button class="text-red-400 hover:text-red-300 hover:bg-red-500/10 w-8 h-8 rounded-lg transition" onclick="this.closest('.glass').remove()">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <h3 class="font-semibold text-lg mb-4 pr-12">Education Entry ${educationCount}</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Institution</label>
+                        <input type="text" class="form-input edu-institution w-full px-4 py-2 rounded-lg" placeholder="University Name">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Degree</label>
+                        <input type="text" class="form-input edu-degree w-full px-4 py-2 rounded-lg" placeholder="BS, MS, PhD, etc.">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Field of Study</label>
+                        <input type="text" class="form-input edu-area w-full px-4 py-2 rounded-lg" placeholder="Computer Science">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Location</label>
+                        <input type="text" class="form-input edu-location w-full px-4 py-2 rounded-lg" placeholder="City, Country">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Start Date</label>
+                        <input type="month" class="form-input edu-start w-full px-4 py-2 rounded-lg">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">End Date</label>
+                        <input type="month" class="form-input edu-end w-full px-4 py-2 rounded-lg">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">GPA (optional)</label>
+                        <input type="text" class="form-input edu-gpa w-full px-4 py-2 rounded-lg" placeholder="3.8/4.0">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Highlights (one per line)</label>
+                        <textarea class="form-input edu-highlights w-full px-4 py-2 rounded-lg resize-none" rows="3" placeholder="Dean's List All Semesters&#10;Relevant Coursework: Data Structures, Algorithms, Machine Learning&#10;President of Computer Science Club"></textarea>
+                    </div>
+                </div>
+            `;
+            container.appendChild(entry);
+        }
+        
+        function addExperienceEntry() {
+            experienceCount++;
+            const container = document.getElementById('experience-entries');
+            const entry = document.createElement('div');
+            entry.className = 'glass rounded-xl p-6 relative';
+            entry.innerHTML = `
+                <div class="absolute top-4 right-4">
+                    <button class="text-red-400 hover:text-red-300 hover:bg-red-500/10 w-8 h-8 rounded-lg transition" onclick="this.closest('.glass').remove()">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <h3 class="font-semibold text-lg mb-4 pr-12">Experience Entry ${experienceCount}</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Company</label>
+                        <input type="text" class="form-input exp-company w-full px-4 py-2 rounded-lg" placeholder="Company Name">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Position</label>
+                        <input type="text" class="form-input exp-position w-full px-4 py-2 rounded-lg" placeholder="Software Engineer">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Location</label>
+                        <input type="text" class="form-input exp-location w-full px-4 py-2 rounded-lg" placeholder="City, Country">
+                    </div>
+                    <div class="flex gap-2">
+                        <div class="flex-1">
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Start</label>
+                            <input type="month" class="form-input exp-start w-full px-4 py-2 rounded-lg">
+                        </div>
+                        <div class="flex-1">
+                            <label class="block text-sm font-medium text-gray-300 mb-2">End</label>
+                            <input type="month" class="form-input exp-end w-full px-4 py-2 rounded-lg" placeholder="Present">
+                        </div>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Key Achievements (one per line, use action verbs)</label>
+                        <textarea class="form-input exp-highlights w-full px-4 py-2 rounded-lg resize-none" rows="5" placeholder="Developed microservices architecture that reduced API response time by 60%&#10;Led team of 5 engineers to deliver project 2 weeks ahead of schedule&#10;Implemented automated testing pipeline, reducing bugs in production by 45%&#10;Mentored 3 junior developers, improving team productivity by 30%"></textarea>
+                    </div>
+                </div>
+            `;
+            container.appendChild(entry);
+        }
+        
+        function addProjectEntry() {
+            projectCount++;
+            const container = document.getElementById('project-entries');
+            const entry = document.createElement('div');
+            entry.className = 'glass rounded-xl p-6 relative';
+            entry.innerHTML = `
+                <div class="absolute top-4 right-4">
+                    <button class="text-red-400 hover:text-red-300 hover:bg-red-500/10 w-8 h-8 rounded-lg transition" onclick="this.closest('.glass').remove()">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <h3 class="font-semibold text-lg mb-4 pr-12">Project Entry ${projectCount}</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Project Name</label>
+                        <input type="text" class="form-input proj-name w-full px-4 py-2 rounded-lg" placeholder="E-Commerce Platform">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">URL (optional)</label>
+                        <input type="text" class="form-input proj-url w-full px-4 py-2 rounded-lg" placeholder="https://github.com/user/project">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Start Date</label>
+                        <input type="month" class="form-input proj-start w-full px-4 py-2 rounded-lg">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">End Date</label>
+                        <input type="month" class="form-input proj-end w-full px-4 py-2 rounded-lg">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Brief Description</label>
+                        <textarea class="form-input proj-summary w-full px-4 py-2 rounded-lg resize-none" rows="2" placeholder="A full-stack e-commerce platform with real-time inventory management"></textarea>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Key Highlights (one per line)</label>
+                        <textarea class="form-input proj-highlights w-full px-4 py-2 rounded-lg resize-none" rows="3" placeholder="Built using React, Node.js, and PostgreSQL with 95% test coverage&#10;Achieved 10,000+ active users in first month&#10;Implemented real-time notifications and payment processing"></textarea>
+                    </div>
+                </div>
+            `;
+            container.appendChild(entry);
+        }
+        
+        function addSkillEntry() {
+            skillCount++;
+            const container = document.getElementById('skill-entries');
+            const entry = document.createElement('div');
+            entry.className = 'glass rounded-xl p-6 relative';
+            entry.innerHTML = `
+                <div class="absolute top-4 right-4">
+                    <button class="text-red-400 hover:text-red-300 hover:bg-red-500/10 w-8 h-8 rounded-lg transition" onclick="this.closest('.glass').remove()">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <h3 class="font-semibold text-lg mb-4 pr-12">Skill Category ${skillCount}</h3>
+                <div class="grid gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Category Name</label>
+                        <input type="text" class="form-input skill-label w-full px-4 py-2 rounded-lg" placeholder="Programming Languages">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Skills (comma separated)</label>
+                        <input type="text" class="form-input skill-details w-full px-4 py-2 rounded-lg" placeholder="Python, JavaScript, TypeScript, Java, Go">
+                    </div>
+                </div>
+            `;
+            container.appendChild(entry);
+        }
+        
+        function collectFormData() {
+            const data = {
+                name: document.getElementById('name').value,
+                headline: document.getElementById('headline').value,
+                location: document.getElementById('location').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                linkedin: document.getElementById('linkedin').value,
+                github: document.getElementById('github').value,
+                website: document.getElementById('website').value,
+                summary: document.getElementById('summary').value,
+                education: [],
+                experience: [],
+                projects: [],
+                skills: []
+            };
+            
+            // Collect education
+            document.querySelectorAll('#education-entries .glass').forEach(entry => {
+                const edu = {
+                    institution: entry.querySelector('.edu-institution').value,
+                    degree: entry.querySelector('.edu-degree').value,
+                    area: entry.querySelector('.edu-area').value,
+                    location: entry.querySelector('.edu-location').value,
+                    start_date: entry.querySelector('.edu-start').value,
+                    end_date: entry.querySelector('.edu-end').value,
+                    gpa: entry.querySelector('.edu-gpa').value,
+                    highlights: entry.querySelector('.edu-highlights').value.split('\n').filter(h => h.trim())
+                };
+                if (edu.institution || edu.degree) {
+                    data.education.push(edu);
+                }
+            });
+            
+            // Collect experience
+            document.querySelectorAll('#experience-entries .glass').forEach(entry => {
+                const exp = {
+                    company: entry.querySelector('.exp-company').value,
+                    position: entry.querySelector('.exp-position').value,
+                    location: entry.querySelector('.exp-location').value,
+                    start_date: entry.querySelector('.exp-start').value,
+                    end_date: entry.querySelector('.exp-end').value || 'present',
+                    highlights: entry.querySelector('.exp-highlights').value.split('\n').filter(h => h.trim())
+                };
+                if (exp.company || exp.position) {
+                    data.experience.push(exp);
+                }
+            });
+            
+            // Collect projects
+            document.querySelectorAll('#project-entries .glass').forEach(entry => {
+                const proj = {
+                    name: entry.querySelector('.proj-name').value,
+                    url: entry.querySelector('.proj-url').value,
+                    start_date: entry.querySelector('.proj-start').value,
+                    end_date: entry.querySelector('.proj-end').value,
+                    summary: entry.querySelector('.proj-summary').value,
+                    highlights: entry.querySelector('.proj-highlights').value.split('\n').filter(h => h.trim())
+                };
+                if (proj.name) {
+                    data.projects.push(proj);
+                }
+            });
+            
+            // Collect skills
+            document.querySelectorAll('#skill-entries .glass').forEach(entry => {
+                const skill = {
+                    label: entry.querySelector('.skill-label').value,
+                    details: entry.querySelector('.skill-details').value
+                };
+                if (skill.label || skill.details) {
+                    data.skills.push(skill);
+                }
+            });
+            
+            return data;
+        }
+        
+        async function aiEnhanceSummary() {
+            const summaryField = document.getElementById('summary');
+            const currentSummary = summaryField.value.trim();
+            const enhanceBtn = document.getElementById('ai-enhance-summary');
+            
+            if (!currentSummary) {
+                showNotification('Please write a summary first, then AI will rewrite it professionally.', 'error');
+                return;
+            }
+            
+            // Get user info for context
+            const name = document.getElementById('name').value || 'Professional';
+            const headline = document.getElementById('headline').value || 'your role';
+            
+            // Disable button and show loading
+            enhanceBtn.disabled = true;
+            enhanceBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i><span>Rewriting...</span>';
+            
+            try {
+                const response = await fetch('/api/enhance-summary', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        summary: currentSummary,
+                        name: name,
+                        title: headline
+                    })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    summaryField.value = data.enhanced_summary;
+                    
+                    // Update character count
+                    document.getElementById('summary-chars').textContent = `${data.enhanced_summary.length} characters`;
+                    
+                    showNotification('Summary rewritten successfully! ✨', 'success');
+                } else {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || 'Rewrite failed');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Failed to rewrite summary: ' + error.message, 'error');
+            } finally {
+                // Re-enable button
+                enhanceBtn.disabled = false;
+                enhanceBtn.innerHTML = '<i class="fas fa-magic"></i><span>AI Rewrite</span>';
+            }
+        }
+        
+        async function generateCV() {
+            const data = collectFormData();
+            const onePage = document.getElementById('one-page-opt').checked;
+            const designOptions = collectDesignOptions();
+            
+            if (!data.name || !data.email) {
+                showNotification('Please fill in at least your name and email address.', 'error');
+                return;
+            }
+            
+            showLoading('AI is humanizing your content...', 1);
+            
+            try {
+                // First humanize
+                const humanizeResponse = await fetch('/api/form-submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                const humanizedData = await humanizeResponse.json();
+                
+                // Then generate
+                showLoading('Generating your professional CV package...', 2);
+                
+                const response = await fetch('/api/generate-cv', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        cv_data: humanizedData.cv_data || data,
+                        one_page: onePage,
+                        design_options: designOptions
+                    })
+                });
+                
+                if (response.ok) {
+                    showLoading('Packaging your CV files...', 3);
+                    
+                    // Simulate a brief delay for better UX
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                    
+                    const blob = await response.blob();
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `${data.name.replace(/\s+/g, '_')}_CV_Package.zip`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    hideLoading();
+                    showNotification('Your CV package has been downloaded successfully! 🎉', 'success');
+                } else {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || 'Generation failed');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                hideLoading();
+                showNotification('Failed to generate CV: ' + error.message, 'error');
+            }
+        }
+        
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `fixed top-24 right-4 z-50 glass-strong rounded-xl p-4 shadow-2xl max-w-md animate-slide-in`;
+            
+            const icon = type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle';
+            const color = type === 'success' ? 'text-green-400' : type === 'error' ? 'text-red-400' : 'text-blue-400';
+            
+            notification.innerHTML = `
+                <div class="flex items-start space-x-3">
+                    <i class="fas fa-${icon} ${color} text-xl"></i>
+                    <div class="flex-1">
+                        <p class="text-white">${message}</p>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-gray-400 hover:text-white">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+        
+        function showLoading(text = 'Processing...', step = 1) {
+            document.getElementById('loading-text').textContent = text;
+            document.getElementById('loading-overlay').classList.remove('hidden');
+            
+            // Update progress steps
+            const steps = [
+                { id: 'step-1', text: 'AI humanizing content...' },
+                { id: 'step-2', text: 'Generating CV formats...' },
+                { id: 'step-3', text: 'Creating package...' }
+            ];
+            
+            steps.forEach((s, index) => {
+                const stepEl = document.getElementById(s.id);
+                const icon = stepEl.querySelector('i');
+                const circle = stepEl.querySelector('div');
+                const textEl = stepEl.querySelector('span');
+                
+                if (index + 1 < step) {
+                    // Completed step
+                    stepEl.classList.remove('opacity-50');
+                    circle.classList.remove('bg-gray-700', 'bg-purple-500/20');
+                    circle.classList.add('bg-green-500/20');
+                    icon.classList.remove('fa-circle-notch', 'fa-spin', 'fa-circle', 'text-purple-400', 'text-gray-600');
+                    icon.classList.add('fa-check', 'text-green-400');
+                    textEl.classList.remove('text-gray-500');
+                    textEl.classList.add('text-green-400');
+                } else if (index + 1 === step) {
+                    // Current step
+                    stepEl.classList.remove('opacity-50');
+                    circle.classList.remove('bg-gray-700', 'bg-green-500/20');
+                    circle.classList.add('bg-purple-500/20');
+                    icon.classList.remove('fa-circle', 'fa-check', 'text-gray-600', 'text-green-400');
+                    icon.classList.add('fa-circle-notch', 'fa-spin', 'text-purple-400');
+                    textEl.classList.remove('text-gray-500', 'text-green-400');
+                    textEl.classList.add('text-gray-400');
+                } else {
+                    // Upcoming step
+                    stepEl.classList.add('opacity-50');
+                    circle.classList.remove('bg-purple-500/20', 'bg-green-500/20');
+                    circle.classList.add('bg-gray-700');
+                    icon.classList.remove('fa-circle-notch', 'fa-spin', 'fa-check', 'text-purple-400', 'text-green-400');
+                    icon.classList.add('fa-circle', 'text-gray-600');
+                    textEl.classList.remove('text-gray-400', 'text-green-400');
+                    textEl.classList.add('text-gray-500');
+                }
+            });
+        }
+        
+        function hideLoading() {
+            document.getElementById('loading-overlay').classList.add('hidden');
+        }
+        
+        // Design helper functions
+        function setColor(color) {
+            document.getElementById('primary-color').value = color;
+            document.getElementById('primary-color-hex').value = color;
+        }
+        
+        function setMargins(top, bottom, left, right) {
+            document.getElementById('margin-top').value = top;
+            document.getElementById('margin-bottom').value = bottom;
+            document.getElementById('margin-left').value = left;
+            document.getElementById('margin-right').value = right;
+        }
+        
+        // Sync color picker with hex input
+        document.addEventListener('DOMContentLoaded', () => {
+            const colorPicker = document.getElementById('primary-color');
+            const colorHex = document.getElementById('primary-color-hex');
+            
+            if (colorPicker && colorHex) {
+                colorPicker.addEventListener('input', () => {
+                    colorHex.value = colorPicker.value;
+                });
+                
+                colorHex.addEventListener('input', () => {
+                    if (/^#[0-9A-Fa-f]{6}$/.test(colorHex.value)) {
+                        colorPicker.value = colorHex.value;
+                    }
+                });
+            }
+        });
+        
+        function collectDesignOptions() {
+            return {
+                primary_color: document.getElementById('primary-color')?.value || '',
+                font: document.getElementById('font-family')?.value || '',
+                font_size: document.getElementById('font-size')?.value || '',
+                page_size: document.getElementById('page-size')?.value || 'letterpaper',
+                date_width: parseFloat(document.getElementById('date-width')?.value) || 3.5,
+                section_spacing: parseFloat(document.getElementById('section-spacing')?.value) || 0.3,
+                entry_spacing: parseFloat(document.getElementById('entry-spacing')?.value) || 0.2,
+                header_separator: document.getElementById('header-separator')?.checked || false,
+                margins: {
+                    top: parseFloat(document.getElementById('margin-top')?.value) || 0.5,
+                    bottom: parseFloat(document.getElementById('margin-bottom')?.value) || 0.5,
+                    left: parseFloat(document.getElementById('margin-left')?.value) || 0.5,
+                    right: parseFloat(document.getElementById('margin-right')?.value) || 0.5
+                }
+            };
+        }
+    </script>
+</body>
+</html>
